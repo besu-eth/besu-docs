@@ -1,17 +1,19 @@
 module.exports = {
-  extends: [
-    "plugin:@docusaurus/recommended",
+  ignorePatterns: [
+    // Javadoc fetched at build time, not part of the TypeScript project.
+    "static/plugins/**",
   ],
-  "parser": "@typescript-eslint/parser",
-  "parserOptions": {
-    "ecmaVersion": "latest",
-    "sourceType": "module",
-    "ecmaFeatures": {
-      "jsx": true
+  extends: ["plugin:@docusaurus/recommended"],
+  parser: "@typescript-eslint/parser",
+  parserOptions: {
+    ecmaVersion: "latest",
+    sourceType: "module",
+    ecmaFeatures: {
+      jsx: true,
     },
-    project: ["./tsconfig.json"]
+    project: ["./tsconfig.json"],
   },
   rules: {
-    '@docusaurus/no-untranslated-text': 0
+    "@docusaurus/no-untranslated-text": 0,
   },
 };
