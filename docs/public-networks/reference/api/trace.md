@@ -506,7 +506,7 @@ curl -X POST http://127.0.0.1:8545/ \
 
 ## `trace_filter`
 
-Returns traces matching the specified filter. The maximum number of blocks you can supply to `trace_filter` is 1000 by default. You can adjust this limit using the [`--rpc-max-trace-filter-range`](../options.md#rpc-max-trace-filter-range) option.
+Returns traces matching the specified filter. The maximum number of blocks you can supply to `trace_filter` is 1000 by default. You can adjust this limit using the [`--rpc-max-trace-filter-range`](../options.md#rpc-max-trace-filter-range) option. The number of addresses in `fromAddress` and `toAddress` together is limited by [`--rpc-max-log-filter-addresses`](../options.md#rpc-max-log-filter-addresses), which is 1000 by default.
 
 :::info note
 Your node must be an [archive node](../../concepts/node-sync.md#archive-nodes), or
