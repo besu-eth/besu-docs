@@ -4991,7 +4991,7 @@ The default is `1000`.
 
 Besu rejects a request that names more addresses than this limit.
 JSON-RPC methods return error `-32005` (`Filter address count exceeds limit`).
-GraphQL `logs(filter)` queries return an `Invalid params` error.
+GraphQL `logs(filter)` queries return an `Invalid params` (`-32602`) error.
 
 ---
 
