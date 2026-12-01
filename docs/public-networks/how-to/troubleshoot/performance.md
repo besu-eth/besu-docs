@@ -30,6 +30,33 @@ try the following suggestions:
     to `true`.
     Don't use this on RAM machines with 16GB RAM or less if you're running a consensus client on the
     same hardware.
+    Besu logs a warning at startup if you use this option with less than 24GB RAM.
+    The [performance profiles](../configure-besu/profile.md#performance-profiles) also enable this option.
+  - Check the RocksDB max open files value in the startup log.
+    For each open database file, Besu keeps the file's index and filter blocks in native memory,
+    outside the Java heap.
+    On Mainnet, this is about 1.2MB per open file.
+    If you don't set `Xplugin-rocksdb-max-open-files`, Besu derives the value from the total memory of the
+    machine or container, minus the maximum Java heap size, the RocksDB block caches, and a 12GB reserve
+    for a consensus client and other processes.
+    The startup log shows how Besu derived the value.
+    For example, on a machine with 32GB RAM and an 8GB maximum heap size:
+
+    ```text
+    RocksDB max open files: 9200 (derived)
+      32.00 GB memory - 8.00 GB max heap - 0.50 GB caches - 12.00 GB reserve
+    ```
+
+    The derived value is between 1024 and 16384.
+    You can set `Xplugin-rocksdb-max-open-files` to override it:
+    - If your consensus client uses more than about 8GB of memory on the same machine, set a lower
+      value to leave room for the consensus client.
+    - If Besu runs alone on the machine, you can set a higher value.
+      A Mainnet Bonsai database has about 7,500 to 8,000 files, and a value above the number of files
+      in your database doesn't improve performance.
+
+    A lower value uses less memory, but makes block import slower, because Besu reopens database files
+    more often.
 - If you're running on ARM64, make sure the glibc version is greater than 2.29.
   If not, Besu uses a Java implementation instead of the native one for some precompiled contracts,
   which results in lower performance.
