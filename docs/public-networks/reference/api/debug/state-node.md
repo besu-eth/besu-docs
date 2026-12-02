@@ -367,13 +367,13 @@ The range can't be longer than [`--bonsai-historical-block-limit`](../../options
 
 ### Parameters
 
-- `startBlock`: _string_ - Hash of the start block.
+- `startBlock`: _string_ - 32-byte hash of the start block.
 
-- `endBlock`: _string_ - (Optional) Hash of the end block. The end block must be higher than the start block.
+- `endBlock`: _string_ - (Optional) 32-byte hash of the end block. The end block must be higher than the start block.
 
 ### Returns
 
-`result`: _array_ of _strings_ - Addresses of the modified accounts.
+- _array_ of _strings_ - Addresses of the modified accounts.
 
 ### Example
 
@@ -430,6 +430,8 @@ curl -X POST http://127.0.0.1:8545/ \
 
 </Tabs>
 
+---
+
 ## `debug_getModifiedAccountsByNumber`
 
 Returns the addresses of the accounts modified between two blocks, sorted in ascending order.
@@ -442,15 +444,17 @@ The range can't be longer than [`--bonsai-historical-block-limit`](../../options
 
 ### Parameters
 
-- `startBlock`: _string_ - Block number, as a hexadecimal string, of the start block.
+- `startBlock`: _string_ - Hexadecimal integer representing the start block number.
 
-- `endBlock`: _string_ - (Optional) Block number, as a hexadecimal string, of the end block. It must be higher than the start block.
+- `endBlock`: _string_ - (Optional) Hexadecimal integer representing the end block number. The end block must be higher than the start block.
 
-Block tags such as `latest` aren't accepted.
+  :::note
+  Neither parameter accepts block tags such as `latest`.
+  :::
 
 ### Returns
 
-`result`: _array_ of _strings_ - Addresses of the modified accounts.
+- _array_ of _strings_ - Addresses of the modified accounts.
 
 ### Example
 
@@ -506,6 +510,8 @@ curl -X POST http://127.0.0.1:8545/ \
 </TabItem>
 
 </Tabs>
+
+---
 
 ## `debug_metrics`
 
