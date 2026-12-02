@@ -48,7 +48,9 @@ the requested block must be within the number of
   returned list items include the
   [revert reason](../../../private-networks/how-to/send-transactions/revert-reason.md).
 
+:::note
 If the block isn't on the chain, Besu returns error `-32000` (`Block not found`).
+:::
 
 <h3>Example</h3>
 
@@ -907,7 +909,9 @@ default, 512 from the head of the chain).
 
   </Fields>
 
+:::note
 If the block isn't on the chain, Besu returns error `-32000` (`Block not found`).
+:::
 
 <h3>Example</h3>
 
