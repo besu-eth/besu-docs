@@ -1250,11 +1250,12 @@ The `action` and `result` shapes depend on the trace `type`.
   - `gasUsed`: _quantity_ - Gas used by this trace, including unused-gas
     refunds.
 
-  - `output`: _data_ - Return data of the call.
+  - `output`: _data_ - Data the call produced.
     For a contract call, this is the value sent by a `RETURN` operation, or empty bytes if the
     call ends without executing `RETURN`.
-    A precompiled contract doesn't execute `RETURN`, so for a successful call to a precompiled
-    contract this is the data that the precompiled contract returns.
+    A precompiled contract has no bytecode, so it never executes `RETURN`.
+    For a successful call to one, this is the result it computed.
+    A call to the identity precompile (`0x04`), for example, shows the call's input here.
     Present on `call` traces.
 
   - `code`: _data_ - Deployed bytecode.
