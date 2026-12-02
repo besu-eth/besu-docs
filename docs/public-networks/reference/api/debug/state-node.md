@@ -369,7 +369,7 @@ The range can't be longer than [`--bonsai-historical-block-limit`](../../options
 
 - `startBlock`: _string_ - Hash of the start block.
 
-- `endBlock`: _string_ - (Optional) Hash of the end block. It must be higher than the start block.
+- `endBlock`: _string_ - (Optional) Hash of the end block. The end block must be higher than the start block.
 
 ### Returns
 
