@@ -68,6 +68,8 @@ Inspect account and world state, and manage node operations.
 - `debug_accountAt`
 - `debug_accountRange`
 - `debug_batchSendRawTransaction`
+- `debug_getModifiedAccountsByHash`
+- `debug_getModifiedAccountsByNumber`
 - `debug_metrics`
 - `debug_replayBlock`
 - `debug_resyncWorldState`

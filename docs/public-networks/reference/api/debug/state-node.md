@@ -355,6 +355,164 @@ curl -X POST http://127.0.0.1:8545/ \
 
 ---
 
+## `debug_getModifiedAccountsByHash`
+
+Returns the addresses of the accounts modified between two blocks, sorted in ascending order.
+The start block is excluded and the end block is included.
+If you only specify the start block, the method returns the accounts modified in that block.
+
+The method reads the [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) trie logs, so it is only available on nodes that use Bonsai Tries.
+On other nodes, it returns the `Method not enabled` error.
+The range can't be longer than [`--bonsai-historical-block-limit`](../../options.md#bonsai-historical-block-limit) blocks.
+
+### Parameters
+
+- `startBlock`: _string_ - 32-byte hash of the start block.
+
+- `endBlock`: _string_ - (Optional) 32-byte hash of the end block. The end block must be higher than the start block.
+
+### Returns
+
+- _array_ of _strings_ - Addresses of the modified accounts.
+
+### Example
+
+<Tabs>
+
+<TabItem value="curl HTTP request" label="curl HTTP request" default>
+
+```bash
+curl -X POST http://127.0.0.1:8545/ \
+  -H "Content-Type: application/json" \
+  --data '{
+    "jsonrpc": "2.0",
+    "method": "debug_getModifiedAccountsByHash",
+    "params": [
+      "0x2e1d6a5d8d76d2b2c3c1f1fc6d4a3d1b0c53f2e5e0a6b1e4d3c2b1a09f8e7d6c",
+      "0x7f9c3b8a6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b"
+    ],
+    "id": 1
+  }'
+```
+
+</TabItem>
+
+<TabItem value="wscat WS request" label="wscat WS request">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "debug_getModifiedAccountsByHash",
+  "params": [
+    "0x2e1d6a5d8d76d2b2c3c1f1fc6d4a3d1b0c53f2e5e0a6b1e4d3c2b1a09f8e7d6c",
+    "0x7f9c3b8a6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b"
+  ],
+  "id": 1
+}
+```
+
+</TabItem>
+
+<TabItem value="JSON result" label="JSON result">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": [
+    "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  ]
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+---
+
+## `debug_getModifiedAccountsByNumber`
+
+Returns the addresses of the accounts modified between two blocks, sorted in ascending order.
+The start block is excluded and the end block is included.
+If you only specify the start block, the method returns the accounts modified in that block.
+
+The method reads the [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) trie logs, so it is only available on nodes that use Bonsai Tries.
+On other nodes, it returns the `Method not enabled` error.
+The range can't be longer than [`--bonsai-historical-block-limit`](../../options.md#bonsai-historical-block-limit) blocks.
+
+### Parameters
+
+- `startBlock`: _string_ - Hexadecimal integer representing the start block number.
+
+- `endBlock`: _string_ - (Optional) Hexadecimal integer representing the end block number. The end block must be higher than the start block.
+
+  :::note
+  Neither parameter accepts block tags such as `latest`.
+  :::
+
+### Returns
+
+- _array_ of _strings_ - Addresses of the modified accounts.
+
+### Example
+
+<Tabs>
+
+<TabItem value="curl HTTP request" label="curl HTTP request" default>
+
+```bash
+curl -X POST http://127.0.0.1:8545/ \
+  -H "Content-Type: application/json" \
+  --data '{
+    "jsonrpc": "2.0",
+    "method": "debug_getModifiedAccountsByNumber",
+    "params": [
+      "0x14d5a40",
+      "0x14d5a42"
+    ],
+    "id": 1
+  }'
+```
+
+</TabItem>
+
+<TabItem value="wscat WS request" label="wscat WS request">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "debug_getModifiedAccountsByNumber",
+  "params": [
+    "0x14d5a40",
+    "0x14d5a42"
+  ],
+  "id": 1
+}
+```
+
+</TabItem>
+
+<TabItem value="JSON result" label="JSON result">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": [
+    "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  ]
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+---
+
 ## `debug_metrics`
 
 Returns metrics providing information on the internal operation of Besu.
