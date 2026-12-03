@@ -4,10 +4,6 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, labeled, unlabeled]
 
-concurrency:
-  group: hold-for-release-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
-
 jobs:
   check-label:
     name: check-label
