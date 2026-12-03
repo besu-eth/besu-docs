@@ -1130,15 +1130,11 @@ frames.
 
 Specify the following options in `tracerConfig`:
 
-<Fields>
-
 - `onlyTopCall`: _boolean_ - `true` traces only the top-level call and omits nested calls.
   The default is `false`.
 
 - `withLog`: _boolean_ - `true` includes the logs that each call emits.
   The default is `false`.
-
-</Fields>
 
 The result is the call frame of the top-level call.
 Each call frame is an object with the following fields.
@@ -1334,8 +1330,6 @@ The call frames use a layout similar to the [`trace`](../trace.md#trace) type of
 
 Specify the following options in `tracerConfig`:
 
-<Fields>
-
 - `includePrecompiles`: _boolean_ - `true` includes calls to precompiled contracts.
   By default, call frames for nested `CALL` and `STATICCALL` calls to precompiled contracts are
   omitted, and the `subtraces` value of the calling frame doesn't count them.
@@ -1343,8 +1337,6 @@ Specify the following options in `tracerConfig`:
 
 - `convertParityErrors`: _boolean_ - `true` converts `error` values to the Parity error format.
   The default is `false`.
-
-</Fields>
 
 When `convertParityErrors` is `true`, Besu converts the following errors, and returns all other
 errors unchanged:
@@ -1557,8 +1549,6 @@ the result also includes the authorizing accounts and the accounts they delegate
 
 Specify the following options in `tracerConfig`:
 
-<Fields>
-
 - `diffMode`: _boolean_ - `true` returns the account state that the transaction changes, before
   and after the transaction, instead of the state of every accessed account.
   The default is `false`.
@@ -1574,8 +1564,6 @@ Specify the following options in `tracerConfig`:
   You can't set both `includeEmpty` and `diffMode` to `true`.
   If you do, Besu returns a JSON-RPC error (`-32602`, `Invalid transaction trace params`).
   The default is `false`.
-
-</Fields>
 
 By default, the result is an object that maps each account address to an account state object
 with the following fields.
