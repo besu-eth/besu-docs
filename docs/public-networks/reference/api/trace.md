@@ -1183,8 +1183,9 @@ curl -X POST http://127.0.0.1:8545/ \
 
 ### `trace`
 
-An ordered list of trace objects produced during execution, excluding
-precompiled-contract calls that do not execute.
+An ordered list of trace objects produced during execution.
+A nested call to a precompiled contract is omitted when the value it transfers is zero, or when a
+`DELEGATECALL` inherits a zero value.
 Each item is an object with the following fields.
 The `action` and `result` shapes depend on the trace `type`.
 
