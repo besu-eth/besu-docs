@@ -155,6 +155,8 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `trace_call`
 
 Executes the given call and returns a number of possible traces for it.
+The trace captures at most the number of EVM steps set by
+[`--rpc-max-trace-steps`](../options.md#rpc-max-trace-steps).
 
 :::info note
 When using [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries), the requested block must
@@ -326,6 +328,8 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `trace_callMany`
 
 Performs multiple call traces on top of the same block. You can trace dependent transactions.
+Each trace captures at most the number of EVM steps set by
+[`--rpc-max-trace-steps`](../options.md#rpc-max-trace-steps).
 
 :::info note
 When using [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries), the requested block must
