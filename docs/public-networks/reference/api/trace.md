@@ -1219,8 +1219,9 @@ curl -X POST http://127.0.0.1:8545/ \
 
 ### `trace`
 
-An ordered list of trace objects produced during execution, excluding
-precompiled-contract calls that do not execute.
+An ordered list of trace objects produced during execution.
+A nested call to a precompiled contract is omitted when the value it transfers is zero, or when a
+`DELEGATECALL` inherits a zero value.
 Each item is an object with the following fields.
 The `action` and `result` shapes depend on the trace `type`.
 
@@ -1286,10 +1287,11 @@ The `action` and `result` shapes depend on the trace `type`.
   - `gasUsed`: _quantity_ - Gas used by this trace, including unused-gas
     refunds.
 
-  - `output`: _data_ - Return value of the contract call.
-    Contains only the actual value sent by a `RETURN` operation.
-    If a `RETURN` was not executed, the output is empty bytes.
-    Present on `call` traces.
+  - `output`: _data_ - Data the call produced, present on `call` traces.
+    For a contract call, this is the value sent by a `RETURN` operation, or empty bytes if the
+    call ends without executing `RETURN`.
+    A precompiled contract has no bytecode, so it never executes `RETURN`.
+    For a successful call to a precompiled contract, `output` is the result the contract computed.
 
   - `code`: _data_ - Deployed bytecode.
     Present on `create` traces.
