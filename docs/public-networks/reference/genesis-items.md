@@ -24,7 +24,7 @@ Network configuration items are specified in the genesis file in the `config` ob
 | `ibft2`                               | Specifies that the network uses [IBFT 2.0](/private-networks/how-to/configure/consensus/ibft) and contains [IBFT 2.0 configuration items](/private-networks/how-to/configure/consensus/ibft#genesis-file). |
 | `qbft`                                | Specifies that the network uses [QBFT](/private-networks/how-to/configure/consensus/qbft) and contains [QBFT configuration items](/private-networks/how-to/configure/consensus/qbft#genesis-file).         |
 | `transitions`                         | Specifies the block at which to [change IBFT 2.0 or QBFT validators](../../private-networks/how-to/configure/consensus/add-validators-without-voting.md).                                                  |
-| `contractSizeLimit`                   | Maximum contract size in bytes. Specify in [free gas networks](/private-networks/how-to/configure/free-gas). The default is `24576` and the maximum size is `2147483647`.                                  |
+| `contractSizeLimit`                   | Maximum contract code size in bytes. Specify in [free gas networks](/private-networks/how-to/configure/free-gas). The default is `24576`, or `65536` from Amsterdam. The maximum is `2147483647`.          |
 | `evmStackSize`                        | Maximum stack size. Specify to increase the maximum stack size in private networks with complex smart contracts. The default is `1024`.                                                                    |
 | `ecCurve`                             | Specifies [the elliptic curve to use](/private-networks/how-to/configure/curves). The default is `secp256k1`.                                                                                              |
 | `discovery`                           | Specifies [discovery configuration items](#discovery-configuration-items). The `discovery` object can be left empty.                                                                                       |
@@ -69,6 +69,7 @@ Milestone items activate protocol changes for the network.
 Use `terminalTotalDifficulty` for the Paris transition (The Merge).
 Use block-number milestone items for pre-merge forks and timestamp milestone
 items for post-merge forks (Shanghai and later).
+For example, `amsterdamTime` is the timestamp milestone item for the Amsterdam fork.
 
 See the Ethereum execution specs
 [protocol history](https://github.com/ethereum/execution-specs/blob/master/docs/specs/protocol_history.md#mainnet-hardforks)
