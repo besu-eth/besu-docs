@@ -69,7 +69,6 @@ Milestone items activate protocol changes for the network.
 Use `terminalTotalDifficulty` for the Paris transition (The Merge).
 Use block-number milestone items for pre-merge forks and timestamp milestone
 items for post-merge forks (Shanghai and later).
-For example, `amsterdamTime` is the timestamp milestone item for the Amsterdam fork.
 
 See the Ethereum execution specs
 [protocol history](https://github.com/ethereum/execution-specs/blob/master/docs/specs/protocol_history.md#mainnet-hardforks)
