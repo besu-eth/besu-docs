@@ -18,6 +18,7 @@ Invokes a contract function locally and does not change the state of the blockch
 You can interact with contracts using [`eth_sendRawTransaction`](submit.md#eth_sendrawtransaction) or `eth_call`.
 
 By default, the `eth_call` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -297,6 +298,7 @@ curl -X POST http://127.0.0.1:8545/ \
 
 Creates an [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) access list that you can [include in a transaction](../../../concepts/transactions/types.md#access_list-transactions). The method returns a success response with the access list and gas used.
 If the simulated transaction reverts, the result also includes an error message.
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -428,6 +430,7 @@ curl -X POST http://127.0.0.1:8545/ \
 :::tip
 
 A reverted simulation still returns `accessList` and `gasUsed`, and sets `error` to `"execution reverted"`.
+It isn't a JSON-RPC error.
 Use [`eth_call`](#eth_call) or [`eth_estimateGas`](#eth_estimategas) when you need the revert data.
 
 :::
@@ -441,6 +444,7 @@ Returns an estimate of the gas required for a transaction to complete. The estim
 The `eth_estimateGas` call does not send a transaction. You must call [`eth_sendRawTransaction`](submit.md#eth_sendrawtransaction) to execute the transaction.
 
 By default, the `eth_estimateGas` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
