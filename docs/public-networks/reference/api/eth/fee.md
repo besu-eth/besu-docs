@@ -150,6 +150,8 @@ As of [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), this method tracks tr
 - `newestBlock`: _string_ - Hexadecimal integer representing the highest number block of
   the requested range, or one of the string tags `latest`, `earliest`, `pending`, `finalized`, or
   `safe`, as described in [block parameter](../../../how-to/use-besu-api/json-rpc.md#block-parameter).
+  `finalized` and `safe` end the range at the finalized block and the safe block.
+  If Besu doesn't know the finalized or safe block, the method returns error `-39001` (`Unknown block`).
 
   :::note
   `pending` returns the same value as `latest`.
