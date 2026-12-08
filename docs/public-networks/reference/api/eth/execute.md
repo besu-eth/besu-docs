@@ -806,7 +806,6 @@ block parameters without submitting them to the network.
     and the base fee of each simulated block is `0` unless `blockOverrides` sets `baseFeePerGas`.
     In both cases, the sender's balance must cover the value of a call and any gas fee the call sets.
     The default is `false`.
-    `eth_simulateV1` doesn't read the `strict` field that [`eth_call`](#eth_call) accepts in a call object.
 
   - `returnFullTransactions`: _boolean_ - (Optional) If `true`, returns full transaction
     objects. If `false`, returns only hashes. The default is `false`.
