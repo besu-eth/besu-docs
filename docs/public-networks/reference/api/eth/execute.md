@@ -18,6 +18,7 @@ Invokes a contract function locally and does not change the state of the blockch
 You can interact with contracts using [`eth_sendRawTransaction`](submit.md#eth_sendrawtransaction) or `eth_call`.
 
 By default, the `eth_call` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -297,7 +298,7 @@ curl -X POST http://127.0.0.1:8545/ \
 
 Creates an [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) access list that you can [include in a transaction](../../../concepts/transactions/types.md#access_list-transactions). The method returns a success response with the access list and gas used.
 If the simulated transaction reverts, the result also includes an error message.
-If the transaction isn't valid at the specified block, the method returns a JSON-RPC error instead.
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -361,17 +362,6 @@ If the transaction isn't valid at the specified block, the method returns a JSON
     Omitted when the simulation succeeds.
 
   </Fields>
-
-If the transaction isn't valid at the specified block, Besu returns a JSON-RPC error instead of an
-access list object.
-For example:
-
-- A request for a block before Berlin returns error `-32602` (`Invalid transaction type`), because
-  access list transactions aren't valid before Berlin.
-- A transaction that sets `maxFeePerGas` or `maxPriorityFeePerGas` on a block before London returns
-  error `-32602` (`Invalid transaction type`).
-- A sender that can't pay the fees that the transaction sets returns error `-32004`
-  (`Upfront gas cost exceeds account balance`).
 
 ### Example
 
@@ -454,6 +444,7 @@ Returns an estimate of the gas required for a transaction to complete. The estim
 The `eth_estimateGas` call does not send a transaction. You must call [`eth_sendRawTransaction`](submit.md#eth_sendrawtransaction) to execute the transaction.
 
 By default, the `eth_estimateGas` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
