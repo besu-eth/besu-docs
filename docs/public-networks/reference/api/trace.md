@@ -186,7 +186,7 @@ default, 512 from the head of the chain).
 
   - `maxFeePerGas`: _quantity, integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _quantity, integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _quantity, integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _quantity, integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -200,7 +200,7 @@ default, 512 from the head of the chain).
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   </Fields>
 
@@ -335,6 +335,8 @@ curl -X POST http://127.0.0.1:8545/ \
 Performs multiple call traces on top of the same block. You can trace dependent transactions.
 Each trace captures at most the number of EVM steps set by
 [`--rpc-max-trace-steps`](../options.md#rpc-max-trace-steps).
+If any call sets an empty `blobVersionedHashes` list, or `maxFeePerBlobGas` without `blobVersionedHashes`,
+the request returns error `-32602` (`Invalid blob count`), as in [`trace_call`](#trace_call).
 
 :::info note
 When using [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries), the requested block must
