@@ -297,6 +297,7 @@ curl -X POST http://127.0.0.1:8545/ \
 
 Creates an [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) access list that you can [include in a transaction](../../../concepts/transactions/types.md#access_list-transactions). The method returns a success response with the access list and gas used.
 If the simulated transaction reverts, the result also includes an error message.
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error instead.
 
 ### Parameters
 
@@ -360,6 +361,17 @@ If the simulated transaction reverts, the result also includes an error message.
     Omitted when the simulation succeeds.
 
   </Fields>
+
+If the transaction isn't valid at the specified block, Besu returns a JSON-RPC error instead of an
+access list object.
+For example:
+
+- A request for a block before Berlin returns error `-32602` (`Invalid transaction type`), because
+  access list transactions aren't valid before Berlin.
+- A transaction that sets `maxFeePerGas` or `maxPriorityFeePerGas` on a block before London returns
+  error `-32602` (`Invalid transaction type`).
+- A sender that can't pay the fees that the transaction sets returns error `-32004`
+  (`Upfront gas cost exceeds account balance`).
 
 ### Example
 
@@ -428,6 +440,7 @@ curl -X POST http://127.0.0.1:8545/ \
 :::tip
 
 A reverted simulation still returns `accessList` and `gasUsed`, and sets `error` to `"execution reverted"`.
+It isn't a JSON-RPC error.
 Use [`eth_call`](#eth_call) or [`eth_estimateGas`](#eth_estimategas) when you need the revert data.
 
 :::
