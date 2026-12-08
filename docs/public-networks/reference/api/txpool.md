@@ -95,9 +95,9 @@ Lists pending transactions that match the supplied filter conditions.
 
   - `v`: _quantity_ - ECDSA Recovery ID.
 
-  - `r`: _data, 32 bytes_ - ECDSA signature r.
+  - `r`: _quantity_ - ECDSA signature r.
 
-  - `s`: _data, 32 bytes_ - ECDSA signature s.
+  - `s`: _quantity_ - ECDSA signature s.
 
   </Fields>
 
@@ -381,9 +381,9 @@ sender address and sorted by nonce.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
@@ -428,9 +428,9 @@ sender address and sorted by nonce.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
@@ -576,9 +576,9 @@ Returns the pending and queued transactions for a given sender address.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
@@ -622,9 +622,9 @@ Returns the pending and queued transactions for a given sender address.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
