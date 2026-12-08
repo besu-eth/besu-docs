@@ -6501,6 +6501,9 @@ The gas limit toward which Besu will gradually move on an existing network, if e
 
 If a value for `target-gas-limit` is not specified, the block gas limit remains at the value specified in the [genesis file](genesis-items.md#genesis-block-parameters).
 
+From the Amsterdam fork, on proof of stake networks, the consensus client sends a target gas limit in the payload attributes of `engine_forkchoiceUpdatedV4`.
+When Besu builds a block, the consensus client's target gas limit takes precedence over `target-gas-limit`.
+
 Use the [`miner_changeTargetGasLimit`](api/miner.md#miner_changetargetgaslimit) API to update the `target-gas-limit` while Besu is running. Alternatively restart Besu with an updated `target-gas-limit` value.
 
 ---

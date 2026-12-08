@@ -23,6 +23,8 @@ Enable it using the [`--rpc-http-api`](../options.md#rpc-http-api) or [`--rpc-ws
 
 Updates the target gas limit set using the [`--target-gas-limit`](../options.md#target-gas-limit) command line option.
 
+From the Amsterdam fork, on proof of stake networks, the target gas limit that the consensus client sends takes precedence over this value when Besu builds a block.
+
 ### Parameters
 
 - `gasPrice`: _number_ - Target gas price in wei.
