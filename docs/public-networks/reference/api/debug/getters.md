@@ -100,9 +100,9 @@ Returns a list of invalid blocks. This is used to detect and analyze consensus f
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
