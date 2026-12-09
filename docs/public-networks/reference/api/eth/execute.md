@@ -75,6 +75,7 @@ By default, the `eth_call` error response includes the [revert reason](../../../
     Each entry specifies a state that will be temporarily overridden before executing the call.
     This allows you to test, analyze, and debug smart contracts more efficiently by allowing
     temporary state changes without affecting the actual blockchain state.
+    An override that contains a field other than the following returns error `-32602` (`Invalid call params`).
 
   <Fields>
 
@@ -494,6 +495,7 @@ By default, the `eth_estimateGas` error response includes the [revert reason](..
 - `stateOverride`: _object_ - The address-to-state mapping.
     Each entry specifies a state that will be temporarily overridden before executing the call.
     This allows you to make temporary state changes without affecting the actual blockchain state.
+    An override that contains a field other than the following returns error `-32602` (`Invalid call params`).
 
   <Fields>
 

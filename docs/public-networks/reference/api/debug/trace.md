@@ -965,6 +965,8 @@ temporary state changes without affecting the actual blockchain state.
     See [Tracers](#tracers) for the options that each tracer supports.
 
   - `stateOverrides`: _object_ - Address-to-state mapping.
+    An override that contains a field other than the following returns error `-32602`
+    (`Invalid transaction trace params`).
 
     <Fields>
 
