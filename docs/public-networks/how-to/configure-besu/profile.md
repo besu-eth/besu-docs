@@ -60,6 +60,10 @@ increasing the RocksDB cache size and enabling parallel transaction execution.
 [`--profile=PERFORMANCE_RPC`](../../reference/options.md#profile) supports high-performance RPC nodes by
 increasing the RocksDB cache size and caching the last 2048 blocks.
 
+Both performance profiles enable `Xplugin-rocksdb-high-spec-enabled`, which uses up to 4 GB of RocksDB block
+caches.
+Besu logs a warning at startup if you use them on a machine with less than 24 GB RAM.
+
 :::note
 The performance profiles use early access features.
 :::
