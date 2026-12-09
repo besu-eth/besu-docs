@@ -34,7 +34,7 @@ running on `x86_64` Linux architecture to reduce memory usage.
 Review and change your [Java heap size](../configure-java/manage-memory.md) if necessary.
 5 GB is an appropriate limit.
 Higher values may improve sync time, but can be reduced after completing sync.
- 
+
 Ensure Besu is using [jemalloc](../../get-started/install/binary-distribution.md).
 
 ### Enable RocksDB high spec
