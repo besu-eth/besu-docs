@@ -47,5 +47,10 @@ updates:
         update-types: ["minor", "patch"]
         patterns:
           - "*"
+    ignore:
+      # @typescript-eslint/parser 8 supports TypeScript below 6.1 only.
+      # Remove when the parser supports TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
