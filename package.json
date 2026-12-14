@@ -67,7 +67,7 @@
     "@typescript-eslint/eslint-plugin": "^8.73.0",
     "@typescript-eslint/parser": "^8.73.0",
     "commitizen": "^6.0.0",
-    "cz-conventional-changelog": "^3.3.0",
+    "cz-conventional-changelog": "^6.1.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
