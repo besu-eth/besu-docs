@@ -278,9 +278,9 @@ Returns information about the block matching the specified block hash.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
@@ -483,6 +483,9 @@ Returns information about the block matching the specified block number.
 
   :::note
   `pending` returns the same value as `latest`.
+
+  While the world state of the chain head isn't available, for example during sync, `latest` returns
+  the genesis block.
   :::
 
 - `verbose`: _boolean_ - If `true`, returns the full transaction objects; if `false`, returns only the hashes of the transactions.
@@ -570,9 +573,9 @@ Returns information about the block matching the specified block number.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
@@ -1597,9 +1600,9 @@ Returns uncle specified by block hash and index.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 
@@ -1882,9 +1885,9 @@ Returns uncle specified by block number and index.
 
     - `v`: _quantity_ - ECDSA Recovery ID.
 
-    - `r`: _data, 32 bytes_ - ECDSA signature r.
+    - `r`: _quantity_ - ECDSA signature r.
 
-    - `s`: _data, 32 bytes_ - ECDSA signature s.
+    - `s`: _quantity_ - ECDSA signature s.
 
     </Fields>
 

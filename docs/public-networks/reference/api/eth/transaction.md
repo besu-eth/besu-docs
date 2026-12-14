@@ -132,9 +132,9 @@ Returns transaction information for the specified block hash and transaction ind
 
   - `v`: _quantity_ - ECDSA Recovery ID.
 
-  - `r`: _data, 32 bytes_ - ECDSA signature r.
+  - `r`: _quantity_ - ECDSA signature r.
 
-  - `s`: _data, 32 bytes_ - ECDSA signature s.
+  - `s`: _quantity_ - ECDSA signature s.
 
   </Fields>
 
@@ -318,9 +318,9 @@ Returns transaction information for the specified block number and transaction i
 
   - `v`: _quantity_ - ECDSA Recovery ID.
 
-  - `r`: _data, 32 bytes_ - ECDSA signature r.
+  - `r`: _quantity_ - ECDSA signature r.
 
-  - `s`: _data, 32 bytes_ - ECDSA signature s.
+  - `s`: _quantity_ - ECDSA signature s.
 
   </Fields>
 
@@ -496,9 +496,9 @@ Returns transaction information for the specified transaction hash.
 
   - `v`: _quantity_ - ECDSA Recovery ID.
 
-  - `r`: _data, 32 bytes_ - ECDSA signature r.
+  - `r`: _quantity_ - ECDSA signature r.
 
-  - `s`: _data, 32 bytes_ - ECDSA signature s.
+  - `s`: _quantity_ - ECDSA signature s.
 
   </Fields>
 
@@ -699,9 +699,9 @@ If the index is disabled, this method only returns information for pending trans
 
   - `v`: _quantity_ - ECDSA Recovery ID.
 
-  - `r`: _data, 32 bytes_ - ECDSA signature r.
+  - `r`: _quantity_ - ECDSA signature r.
 
-  - `s`: _data, 32 bytes_ - ECDSA signature s.
+  - `s`: _quantity_ - ECDSA signature s.
 
   </Fields>
 
