@@ -1042,7 +1042,7 @@ curl -X POST http://127.0.0.1:8545/ \
 ```json
 {
   "jsonrpc": "2.0",
-  "method": "eth_simultateV1",
+  "method": "eth_simulateV1",
   "params": [
     {
       "blockStateCalls": [
