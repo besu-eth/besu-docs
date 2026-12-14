@@ -247,7 +247,9 @@ The API allows IoT devices or mobile apps which are unable to run light clients 
 
 - `address`: _string_ - 20-byte address of the account or contract.
 
-- `keys`: _array_ of _strings_ - List of 32-byte storage keys to generate proofs for.
+- `keys`: _array_ of _strings_ - List of storage keys to generate proofs for.
+  Each key is a hexadecimal string of up to 64 digits (32 bytes).
+  The maximum number of keys is 1024.
 
 - `blockNumber` or `blockHash`: _string_ - (Optional) Hexadecimal integer representing a block
   number, block hash, or one of the string tags `latest`, `earliest`, `pending`, `finalized`, or
@@ -267,18 +269,24 @@ The API allows IoT devices or mobile apps which are unable to run light clients 
   - `balance`: _string_ - Account balance.
 
   - `codeHash`: _string_ - 32-byte hash of the account code.
+    For an account that doesn't exist, the zero hash.
 
   - `nonce`: _string_ - Number of transactions sent from the account.
 
   - `storageHash`: _string_ - 32-byte SHA3 of the `storageRoot`.
+    For an account that doesn't exist, the zero hash.
 
   - `accountProof`: _array_ of _strings_ - List of RLP-encoded Merkle tree nodes, starting with the `stateRoot`.
 
-  - `storageProof`: _array_ of _objects_ - List of storage entry objects.
+  - `storageProof`: _array_ of _objects_ - List of storage entry objects, one for each requested key,
+    in the order of the request.
+    A key requested more than once has an entry for each request.
 
     <Fields>
 
     - `key`: _string_ - Storage key.
+      A requested key of 63 or 64 hexadecimal digits is returned as 32 bytes.
+      Any other key is returned as a quantity without leading zeros.
 
     - `value`: _string_ - Storage value.
 
