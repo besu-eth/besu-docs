@@ -38,7 +38,7 @@ If the transaction isn't valid at the specified block, the method returns a JSON
 
   - `maxFeePerGas`: _integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -52,7 +52,7 @@ If the transaction isn't valid at the specified block, the method returns a JSON
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   <br />
 
@@ -318,7 +318,7 @@ If the transaction isn't valid at the specified block, the method returns a JSON
 
   - `maxFeePerGas`: _integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -332,7 +332,7 @@ If the transaction isn't valid at the specified block, the method returns a JSON
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   </Fields>
 
@@ -464,7 +464,7 @@ If the transaction isn't valid at the specified block, the method returns a JSON
 
   - `maxFeePerGas`: _integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -478,7 +478,7 @@ If the transaction isn't valid at the specified block, the method returns a JSON
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   <br />
 
@@ -766,6 +766,7 @@ block parameters without submitting them to the network.
       </Fields>
 
     - `calls`: _array_ of _objects_ - List of transaction call objects.
+      A call with an empty `blobVersionedHashes` list returns error `-32602` (`Invalid blob count`).
 
 
       <Fields>
