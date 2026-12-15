@@ -58,7 +58,7 @@
     "@docusaurus/module-type-aliases": "^3.10.1",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.1",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.73.0",
     "commitizen": "^6.0.0",
     "cz-conventional-changelog": "^6.1.1",
@@ -68,7 +68,7 @@
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "tsc-files": "^1.1.4",
-    "typescript": "^5.2.2"
+    "typescript": "^5.9.3"
   },
   "browserslist": {
     "production": [
