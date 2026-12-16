@@ -20,6 +20,6 @@ jobs:
           fetch-depth: 0
 
       - name: Vale
-        uses: Consensys-Incorporated/github-actions/docs-spelling-check@5f8fb160fc7f4cba9e72602cc615199c07d4d1a0
+        uses: Consensys-Incorporated/github-actions/docs-spelling-check@26202fdd0e1fe7677f9f0a92686d33c5b0ab7c6f
         with:
           FILEPATHS: "docs"

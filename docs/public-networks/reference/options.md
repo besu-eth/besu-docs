@@ -890,10 +890,10 @@ discovery-mode="BOTH"
 
 The discovery protocol or protocols to run:
 
-- `V4` (the default) runs only discovery v4.
+- `V4` runs only discovery v4.
 - `V5` runs only discovery v5.
   This requires a secp256k1 node key; Besu falls back to discovery v4 if the key curve is unsupported.
-- `BOTH` runs discovery v4 and v5 concurrently on a shared UDP socket.
+- `BOTH` (the default) runs discovery v4 and v5 concurrently on a shared UDP socket.
 
 See how the discovery mode supports
 [IPv6 and dual-stack networking](../concepts/ipv6-dual-stack.md#discovery-protocols).
@@ -2330,7 +2330,7 @@ metrics-category=["BLOCKCHAIN","PEERS","PROCESS"]
 
 </Tabs>
 
-A comma-separated list of categories for which to track metrics. The defaults are `BLOCKCHAIN`, `ETHEREUM`, `EXECUTORS`, `JVM`, `NETWORK`, `PEERS`, `PERMISSIONING`, `PROCESS`, `PRUNER`, `RPC`, `SYNCHRONIZER`, and `TRANSACTION_POOL`.
+A comma-separated list of categories for which to track metrics. The defaults are `BAL`, `BFT`, `BLOCKCHAIN`, `BLOCK_PROCESSING`, `BONSAI_CACHE`, `ETHEREUM`, `EXECUTORS`, `JVM`, `NETWORK`, `PEERS`, `PERMISSIONING`, `PROCESS`, `PRUNER`, `RPC`, `SYNCHRONIZER`, and `TRANSACTION_POOL`.
 
 Other categories are `KVSTORE_ROCKSDB`, `KVSTORE_PRIVATE_ROCKSDB`, `KVSTORE_ROCKSDB_STATS`, and `KVSTORE_PRIVATE_ROCKSDB_STATS`.
 
@@ -4949,6 +4949,52 @@ Once this limit is reached, requests to create a filter return an error until an
 
 ---
 
+## `rpc-max-log-filter-addresses`
+
+<Tabs>
+
+<TabItem value="Command line example">
+
+```bash
+--rpc-max-log-filter-addresses=500
+```
+
+</TabItem>
+
+<TabItem value="Environment variable example">
+
+```bash
+BESU_RPC_MAX_LOG_FILTER_ADDRESSES=500
+```
+
+</TabItem>
+
+<TabItem value="Config file example">
+
+```bash
+rpc-max-log-filter-addresses=500
+```
+
+</TabItem>
+
+</Tabs>
+
+The maximum number of addresses in a single [`eth_newFilter`](api/eth/filter.md#eth_newfilter),
+[`eth_getLogs`](api/eth/filter.md#eth_getlogs),
+[`eth_subscribe`](../how-to/use-besu-api/rpc-pubsub.md#logs) (`logs`),
+[`trace_filter`](api/trace.md#trace_filter), or [GraphQL](../how-to/use-besu-api/graphql.md)
+`logs(filter)` request.
+For `trace_filter`, the `fromAddress` and `toAddress` lists count together.
+The value must be equal to or greater than `0`.
+Set to `0` to specify no limit.
+The default is `1000`.
+
+Besu rejects a request that names more addresses than this limit.
+JSON-RPC methods return error `-32005` (`Filter address count exceeds limit`).
+GraphQL `logs(filter)` queries return an `Invalid params` (`-32602`) error.
+
+---
+
 ## `rpc-max-logs-range`
 
 <Tabs>
@@ -5068,7 +5114,8 @@ The maximum number of EVM steps captured by one [`debug_traceCall`](api/debug/tr
 [`debug_traceBlock`](api/debug/trace.md#debug_traceblock),
 [`debug_traceBlockByHash`](api/debug/trace.md#debug_traceblockbyhash),
 [`debug_traceBlockByNumber`](api/debug/trace.md#debug_traceblockbynumber),
-[`trace_call`](api/trace.md#trace_call), or [`trace_callMany`](api/trace.md#trace_callmany) request.
+[`trace_call`](api/trace.md#trace_call), [`trace_callMany`](api/trace.md#trace_callmany), or
+[`trace_rawTransaction`](api/trace.md#trace_rawtransaction) request.
 Set to `0` to specify no limit.
 The default is `1000000`.
 
@@ -6454,6 +6501,9 @@ The gas limit toward which Besu will gradually move on an existing network, if e
 
 If a value for `target-gas-limit` is not specified, the block gas limit remains at the value specified in the [genesis file](genesis-items.md#genesis-block-parameters).
 
+From the Amsterdam fork, on proof of stake networks, the consensus client sends a target gas limit in the payload attributes of `engine_forkchoiceUpdatedV4`.
+When Besu builds a block, the consensus client's target gas limit takes precedence over `target-gas-limit`.
+
 Use the [`miner_changeTargetGasLimit`](api/miner.md#miner_changetargetgaslimit) API to update the `target-gas-limit` while Besu is running. Alternatively restart Besu with an updated `target-gas-limit` value.
 
 ---
@@ -7075,11 +7125,61 @@ tx-pool-retention-hours=5
 
 The maximum period (in hours) to hold pending transactions in the [transaction pool](../concepts/transactions/pool.md).
 The default is `13`.
+For the sequenced transaction pool, a positive
+[`--tx-pool-retention-seconds`](#tx-pool-retention-seconds) value takes precedence over this option.
+Besu logs a warning that the hours option is ignored when both are configured.
+If the seconds option is disabled (the default `-1`), this hours setting remains in effect.
 
 :::caution
 With the [layered transaction pool](../concepts/transactions/pool.md#layered-transaction-pool)
 implementation, this option is not applicable because old transactions will expire when the memory
 cache is full.
+:::
+
+---
+
+## `tx-pool-retention-seconds`
+
+<Tabs>
+
+<TabItem value="Command line example">
+
+```bash
+--tx-pool-retention-seconds=30
+```
+
+</TabItem>
+
+<TabItem value="Environment variable example">
+
+```bash
+BESU_TX_POOL_RETENTION_SECONDS=30
+```
+
+</TabItem>
+
+<TabItem value="Config file example">
+
+```bash
+tx-pool-retention-seconds=30
+```
+
+</TabItem>
+
+</Tabs>
+
+The maximum period (in seconds) to retain pending transactions in the
+[sequenced transaction pool](../concepts/transactions/pool.md#sequenced-transaction-pool).
+The default is `-1`, which disables the seconds option and uses
+[`--tx-pool-retention-hours`](#tx-pool-retention-hours) instead.
+
+A positive value overrides the hours option. If both options are explicitly set, Besu logs a warning
+that `--tx-pool-retention-hours` is ignored.
+The value `0` or any value less than `-1` is rejected.
+
+:::caution
+This option applies to the sequenced transaction pool, not the
+[layered transaction pool](../concepts/transactions/pool.md#layered-transaction-pool).
 :::
 
 ---

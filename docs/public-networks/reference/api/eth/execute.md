@@ -18,6 +18,7 @@ Invokes a contract function locally and does not change the state of the blockch
 You can interact with contracts using [`eth_sendRawTransaction`](submit.md#eth_sendrawtransaction) or `eth_call`.
 
 By default, the `eth_call` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -37,7 +38,7 @@ By default, the `eth_call` error response includes the [revert reason](../../../
 
   - `maxFeePerGas`: _integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -51,7 +52,7 @@ By default, the `eth_call` error response includes the [revert reason](../../../
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   <br />
 
@@ -297,6 +298,7 @@ curl -X POST http://127.0.0.1:8545/ \
 
 Creates an [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) access list that you can [include in a transaction](../../../concepts/transactions/types.md#access_list-transactions). The method returns a success response with the access list and gas used.
 If the simulated transaction reverts, the result also includes an error message.
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -316,7 +318,7 @@ If the simulated transaction reverts, the result also includes an error message.
 
   - `maxFeePerGas`: _integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -330,7 +332,7 @@ If the simulated transaction reverts, the result also includes an error message.
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   </Fields>
 
@@ -428,6 +430,7 @@ curl -X POST http://127.0.0.1:8545/ \
 :::tip
 
 A reverted simulation still returns `accessList` and `gasUsed`, and sets `error` to `"execution reverted"`.
+It isn't a JSON-RPC error.
 Use [`eth_call`](#eth_call) or [`eth_estimateGas`](#eth_estimategas) when you need the revert data.
 
 :::
@@ -441,6 +444,7 @@ Returns an estimate of the gas required for a transaction to complete. The estim
 The `eth_estimateGas` call does not send a transaction. You must call [`eth_sendRawTransaction`](submit.md#eth_sendrawtransaction) to execute the transaction.
 
 By default, the `eth_estimateGas` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
+If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
 ### Parameters
 
@@ -460,7 +464,7 @@ By default, the `eth_estimateGas` error response includes the [revert reason](..
 
   - `maxFeePerGas`: _integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -474,7 +478,7 @@ By default, the `eth_estimateGas` error response includes the [revert reason](..
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   <br />
 
@@ -743,6 +747,7 @@ block parameters without submitting them to the network.
 
     - `stateOverrides`: _object_ - Map of account addresses to state overrides.
       Each key is a 20-byte address.
+      An override that contains a field other than the following returns error `-32602` (`Invalid params`).
 
       <Fields>
 
@@ -761,6 +766,7 @@ block parameters without submitting them to the network.
       </Fields>
 
     - `calls`: _array_ of _objects_ - List of transaction call objects.
+      A call with an empty `blobVersionedHashes` list returns error `-32602` (`Invalid blob count`).
 
 
       <Fields>
@@ -789,8 +795,6 @@ block parameters without submitting them to the network.
 
       - `accessList`: _array_ - List of addresses and storage keys that the transaction plans to access. Used only in non-[`FRONTIER`](../../../concepts/transactions/types.md#frontier-transactions) transactions.
 
-      - `strict`: _tag_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
-
       - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
 
       </Fields>
@@ -800,11 +804,15 @@ block parameters without submitting them to the network.
   - `traceTransfers`:  _boolean_ - (Optional) If `true`, ETH transfers are added as ERC-20 transfer
       events to the logs, allowing you to trace value transfers. The default is `false`.
 
-  - `validation`: _boolean_ - (Optional) If `true`, `eth_simulateV1` does all the validation that a
-    normal EVM would do, except contract sender and signature checks. If `false`, `eth_simulateV1` behaves like `eth_call`.
+  - `validation`: _boolean_ - (Optional) Validation applied to every call in the request.
+    If `true`, `eth_simulateV1` does all the validation that a normal EVM would do, except contract
+    sender and signature checks.
+    If `false`, `eth_simulateV1` doesn't check a call's nonce or compare its fee with the base fee,
+    and the base fee of each simulated block is `0` unless `blockOverrides` sets `baseFeePerGas`.
+    In both cases, the sender's balance must cover the value of a call and any gas fee the call sets.
     The default is `false`.
 
-  - `returnFullTransactionObjects`: _boolean_ - (Optional) If `true`, returns full transaction
+  - `returnFullTransactions`: _boolean_ - (Optional) If `true`, returns full transaction
     objects. If `false`, returns only hashes. The default is `false`.
 
   </Fields>
@@ -816,6 +824,7 @@ block parameters without submitting them to the network.
 ### Returns
 
 - List of simulation result objects.
+  If a sender's balance doesn't cover the value of a call and its maximum gas fee, returns error `-38014`.
 
   <Fields>
 
@@ -854,6 +863,8 @@ block parameters without submitting them to the network.
     - `gasLimit`: _quantity_ - Maximum gas allowed in this block.
 
     - `gasUsed`: _quantity_ - Total gas used by all transactions in this block.
+      From Amsterdam, this is the larger of the execution gas and the state gas that the block's
+      transactions use, as defined in [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037).
 
     - `timestamp`: _quantity_ - Hex-encoded Unix timestamp (in seconds) for block assembly.
 
@@ -897,9 +908,9 @@ block parameters without submitting them to the network.
 
       - `v`: _quantity_ - ECDSA Recovery ID.
 
-      - `r`: _data, 32 bytes_ - ECDSA signature r.
+      - `r`: _quantity_ - ECDSA signature r.
 
-      - `s`: _data, 32 bytes_ - ECDSA signature s.
+      - `s`: _quantity_ - ECDSA signature s.
 
       </Fields>
 
@@ -930,6 +941,10 @@ block parameters without submitting them to the network.
     - `parentBeaconBlockRoot`: _data, 32 bytes_ - Root of the parent beacon block, which exposes beacon chain state to the EVM. Only present for blocks created after [EIP-4788](https://eips.ethereum.org/EIPS/eip-4788) (Cancun).
 
     - `requestsHash`: _data, 32 bytes_ - Hash of the general purpose execution layer requests (for example, deposits, withdrawals, and consolidations) included in the block. Only present for blocks created after [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685) (Prague).
+
+    - `blockAccessListHash`: _data, 32 bytes_ - Hash of the block access list of the simulated block. The block access list includes the system calls. Only present for blocks created after [EIP-7928](https://eips.ethereum.org/EIPS/eip-7928) (Amsterdam).
+
+    - `slotNumber`: _quantity_ - Slot number of the simulated block, which is the slot number of the parent block plus one. Only present when the parent block has a slot number, which blocks have after [EIP-7843](https://eips.ethereum.org/EIPS/eip-7843) (Amsterdam). The first Amsterdam block simulated on a pre-Amsterdam parent has no `slotNumber`.
 
     </Fields>
 
@@ -1032,7 +1047,7 @@ curl -X POST http://127.0.0.1:8545/ \
 ```json
 {
   "jsonrpc": "2.0",
-  "method": "eth_simultateV1",
+  "method": "eth_simulateV1",
   "params": [
     {
       "blockStateCalls": [

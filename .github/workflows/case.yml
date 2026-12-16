@@ -19,6 +19,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Case check action
-        uses: Consensys-Incorporated/github-actions/docs-case-check@89c262a30cae735be99dc776f9556b796fb456ca # v1.0.0
+        uses: Consensys-Incorporated/github-actions/docs-case-check@9f524b06cf3e6b299381fff1e40b7f73bdfe27e2 # v2.3.0
         with:
           DOC_DIR: ${{ matrix.folder }}

@@ -48,6 +48,10 @@ the requested block must be within the number of
   returned list items include the
   [revert reason](../../../private-networks/how-to/send-transactions/revert-reason.md).
 
+:::note
+If the block isn't on the chain, Besu returns error `-32000` (`Block not found`).
+:::
+
 <h3>Example</h3>
 
 <Tabs>
@@ -155,6 +159,8 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `trace_call`
 
 Executes the given call and returns a number of possible traces for it.
+The trace captures at most the number of EVM steps set by
+[`--rpc-max-trace-steps`](../options.md#rpc-max-trace-steps).
 
 :::info note
 When using [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries), the requested block must
@@ -180,7 +186,7 @@ default, 512 from the head of the chain).
 
   - `maxFeePerGas`: _quantity, integer_ - Maximum total fee (base fee + priority fee), in Wei, the sender is willing to pay per gas. Can be used only in [`EIP1559` transactions](../../concepts/transactions/types.md#eip1559-transactions). If used, must specify `maxPriorityFeePerGas`.
 
-  - `maxFeePerBlobGas`: _quantity, integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `maxFeePerBlobGas`: _quantity, integer_ - Maximum fee the sender is willing to pay per blob gas. Only used for blob transactions introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). If used, must specify `blobVersionedHashes`.
 
   - `nonce`: _quantity, integer_ - Number of transactions made by the sender before this one. The default is the sender's nonce.
 
@@ -194,13 +200,14 @@ default, 512 from the head of the chain).
 
   - `strict`: _boolean_ - Determines if the sender account balance is considered during gas estimation. If `true`, the sender's balance is checked against the transaction's gas parameters. This ensures the estimated gas reflects what the sender can actually afford. If `false`, the balance checks are skipped. The default is `true`.
 
-  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844).
+  - `blobVersionedHashes`: _array_ - List of references to blobs introduced in [EIP-4844]( https://eips.ethereum.org/EIPS/eip-4844). An empty list, or `maxFeePerBlobGas` without `blobVersionedHashes`, returns error `-32602` (`Invalid blob count`).
 
   </Fields>
 
-- `blockNumber`: _string_ - Hexadecimal integer representing a block number, or one of
+- `blockNumber`: _string_ - (Optional) Hexadecimal integer representing a block number, or one of
   the string tags `latest`, `earliest`, `finalized`, or `safe`, as described in
   [block parameter](../../how-to/use-besu-api/json-rpc.md#block-parameter).
+  The default is `latest`.
 
   :::note
   There is no pending block to trace, so `pending` returns error `-32602` (`Invalid block number params`).
@@ -326,6 +333,10 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `trace_callMany`
 
 Performs multiple call traces on top of the same block. You can trace dependent transactions.
+Each trace captures at most the number of EVM steps set by
+[`--rpc-max-trace-steps`](../options.md#rpc-max-trace-steps).
+If any call sets an empty `blobVersionedHashes` list, or `maxFeePerBlobGas` without `blobVersionedHashes`,
+the request returns error `-32602` (`Invalid blob count`), as in [`trace_call`](#trace_call).
 
 :::info note
 When using [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries), the requested block must
@@ -337,9 +348,10 @@ default, 512 from the head of the chain).
 
 - `options`: _array_ of _strings_ - List of tracing options; tracing options are [`trace`](#trace), [`vmTrace`](#vmtrace), and [`stateDiff`](#statediff). Specify any combination of the three options including none of them.
 
-- `blockNumber`: _string_ - Hexadecimal integer representing a block number, or one of
+- `blockNumber`: _string_ - (Optional) Hexadecimal integer representing a block number, or one of
   the string tags `latest`, `earliest`, `finalized`, or `safe`, as described in
   [block parameter](../../how-to/use-besu-api/json-rpc.md#block-parameter).
+  The default is `latest`.
 
   :::note
   There is no pending block to trace, so `pending` returns error `-32602` (`Invalid block number params`).
@@ -506,7 +518,7 @@ curl -X POST http://127.0.0.1:8545/ \
 
 ## `trace_filter`
 
-Returns traces matching the specified filter. The maximum number of blocks you can supply to `trace_filter` is 1000 by default. You can adjust this limit using the [`--rpc-max-trace-filter-range`](../options.md#rpc-max-trace-filter-range) option.
+Returns traces matching the specified filter. The maximum number of blocks you can supply to `trace_filter` is 1000 by default. You can adjust this limit using the [`--rpc-max-trace-filter-range`](../options.md#rpc-max-trace-filter-range) option. The number of addresses in `fromAddress` and `toAddress` together is limited by [`--rpc-max-log-filter-addresses`](../options.md#rpc-max-log-filter-addresses), which is 1000 by default.
 
 :::info note
 Your node must be an [archive node](../../concepts/node-sync.md#archive-nodes), or
@@ -536,13 +548,33 @@ the requested blocks must be within the number of
   If you specify `blockHash`, you cannot specify `fromBlock` or `toBlock`.
   A `null` `blockHash` is ignored.
 
-- `fromAddress`: _string_ - Include only traces sent from this address.
+- `fromAddress`: _array of data, 20 bytes each_ - (Optional) Include only traces sent from one of
+  these addresses.
 
-- `toAddress`: _string_ - Include only traces with this destination address.
+- `toAddress`: _array of data, 20 bytes each_ - (Optional) Include only traces with one of these
+  destination addresses.
+  A block `reward` trace has no destination, so Besu matches its `author` address instead.
 
-- `after`: _quantity_ - The offset trace number.
+  :::note
+  `fromAddress` and `toAddress` must be arrays.
+  A single address string returns error `-32602` (`Invalid filter params`).
+  :::
 
-- `count`: _integer_ - Number of traces to display in a batch.
+- `mode`: _string_ - (Optional) How to combine `fromAddress` and `toAddress` when you specify both:
+
+  - `intersection` - Include only traces that match both `fromAddress` and `toAddress`.
+  - `union` - Include traces that match either `fromAddress` or `toAddress`.
+
+  The default is `intersection`.
+  Any other value returns error `-32602` (`Invalid filter params`).
+
+- `after`: _integer_ - (Optional) Number of matching traces to skip before the first returned trace.
+
+- `count`: _integer_ - (Optional) Maximum number of traces to return.
+
+  :::note
+  A negative `after` or `count` returns error `-32602` (`Invalid filter params`).
+  :::
 
 <h3>Returns</h3>
 
@@ -760,6 +792,8 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `trace_rawTransaction`
 
 Traces a call to `eth_sendRawTransaction` without making the call, returning the traces.
+The trace captures at most the number of EVM steps set by
+[`--rpc-max-trace-steps`](../options.md#rpc-max-trace-steps).
 
 :::info note
 When using [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries), the requested transaction
@@ -905,6 +939,10 @@ default, 512 from the head of the chain).
 
   </Fields>
 
+:::note
+If the block isn't on the chain, Besu returns error `-32000` (`Block not found`).
+:::
+
 <h3>Example</h3>
 
 <Tabs>
@@ -1020,6 +1058,128 @@ curl -X POST http://127.0.0.1:8545/ \
       },
       {...}
     ]
+}
+```
+
+</TabItem>
+</Tabs>
+
+---
+
+## `trace_replayTransaction`
+
+Replays the transaction on the state left by earlier transactions in its block.
+The result is the same object [`trace_replayBlockTransactions`](#trace_replayblocktransactions)
+returns for that transaction.
+
+:::info note
+Your node must be an [archive node](../../concepts/node-sync.md#archive-nodes), or
+the requested transaction must be contained in a block within the number of
+[blocks retained](../options.md#bonsai-historical-block-limit) when using
+[Bonsai](../../concepts/data-storage-formats.md#bonsai-tries) (by default, 512 from the head of the chain).
+:::
+
+<h3>Parameters</h3>
+
+- `transaction`: _string_ - Transaction hash.
+
+- `options`: _array_ of _strings_ - List of tracing options to return; tracing options are
+  [`trace`](#trace), [`vmTrace`](#vmtrace), and [`stateDiff`](#statediff).
+  Required. Specify any combination of the three options, or `[]` for none.
+
+<h3>Returns</h3>
+
+- Transaction trace object, or `null` when the transaction hash is not on the chain.
+  If the block or its state is no longer available, returns error `4444`
+  (`Pruned history unavailable`).
+
+  <Fields>
+
+  - `output`: _data_ - Return value of the transaction.
+
+  - `stateDiff`: _object_ - [State changes made by the transaction](#statediff), or `null` if `stateDiff` wasn't a requested option.
+
+  - `trace`: _array_ - Ordered list of [trace objects](#trace), or an empty
+    array if `trace` wasn't a requested option.
+
+  - `vmTrace`: _object_ - [VM execution trace](#vmtrace) (`code` plus an
+    ordered `ops` list), or `null` if `vmTrace` wasn't a requested option.
+
+  - `transactionHash`: _data, 32 bytes_ - Hash of the replayed transaction.
+
+  </Fields>
+
+<h3>Example</h3>
+
+<Tabs>
+
+<TabItem value="curl HTTP request" label="curl HTTP request" default>
+
+```bash
+curl -X POST http://127.0.0.1:8545/ \
+  -H "Content-Type: application/json" \
+  --data '{
+    "jsonrpc": "2.0",
+    "method": "trace_replayTransaction",
+    "params": [
+      "0x821ca63d171c5a3c60d32a738803092a52562056db3727a175f659cf49aae283",
+      [
+        "trace"
+      ]
+    ],
+    "id": 1
+  }'
+```
+
+</TabItem>
+<TabItem value="wscat WS request" label="wscat WS request">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "trace_replayTransaction",
+  "params": [
+    "0x821ca63d171c5a3c60d32a738803092a52562056db3727a175f659cf49aae283",
+    [
+      "trace"
+    ]
+  ],
+  "id": 1
+}
+```
+
+</TabItem>
+<TabItem value="JSON result" label="JSON result">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "output": "0x600035ff",
+    "stateDiff": null,
+    "trace": [
+      {
+        "action": {
+          "creationMethod": "create",
+          "from": "0x627306090abab3a6e1400e9345bc60c78a8bef57",
+          "gas": "0xff300e",
+          "init": "0x6004600c60003960046000f3600035ff",
+          "value": "0x0"
+        },
+        "result": {
+          "address": "0xfb88de099e13c3ed21f80a7a1e49f8caecf10df6",
+          "code": "0x600035ff",
+          "gasUsed": "0x338"
+        },
+        "subtraces": 0,
+        "traceAddress": [],
+        "type": "create"
+      }
+    ],
+    "transactionHash": "0x821ca63d171c5a3c60d32a738803092a52562056db3727a175f659cf49aae283",
+    "vmTrace": null
+  }
 }
 ```
 
@@ -1183,8 +1343,9 @@ curl -X POST http://127.0.0.1:8545/ \
 
 ### `trace`
 
-An ordered list of trace objects produced during execution, excluding
-precompiled-contract calls that do not execute.
+An ordered list of trace objects produced during execution.
+A nested call to a precompiled contract is omitted when the value it transfers is zero, or when a
+`DELEGATECALL` inherits a zero value.
 Each item is an object with the following fields.
 The `action` and `result` shapes depend on the trace `type`.
 
@@ -1250,10 +1411,11 @@ The `action` and `result` shapes depend on the trace `type`.
   - `gasUsed`: _quantity_ - Gas used by this trace, including unused-gas
     refunds.
 
-  - `output`: _data_ - Return value of the contract call.
-    Contains only the actual value sent by a `RETURN` operation.
-    If a `RETURN` was not executed, the output is empty bytes.
-    Present on `call` traces.
+  - `output`: _data_ - Data the call produced, present on `call` traces.
+    For a contract call, this is the value sent by a `RETURN` operation, or empty bytes if the
+    call ends without executing `RETURN`.
+    A precompiled contract has no bytecode, so it never executes `RETURN`.
+    For a successful call to a precompiled contract, `output` is the result the contract computed.
 
   - `code`: _data_ - Deployed bytecode.
     Present on `create` traces.

@@ -185,7 +185,7 @@ To notify you about [logs](../../concepts/events-and-logs.md) included in new bl
 
 Logs subscriptions have a filter object parameter with the following fields:
 
-- `address` - (optional) Either an address or an array of addresses. Returns only logs created from these addresses.
+- `address` - (optional) Either an address or an array of addresses. Returns only logs created from these addresses. The number of addresses is limited by [`--rpc-max-log-filter-addresses`](../../reference/options.md#rpc-max-log-filter-addresses), which is 1000 by default.
 - `topics` - (optional) Returns only logs that match the [specified topics](../../concepts/events-and-logs.md#topic-filters).
 - `fromBlock` - (optional) Block number of the earliest block from which to return logs.
 - `toBlock` - (optional) Block number of the last block from which to return logs.
