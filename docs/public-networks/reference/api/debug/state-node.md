@@ -168,9 +168,8 @@ curl -X POST http://127.0.0.1:8545/ \
 Returns the accounts for a specified block.
 
 :::note
-On [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries), returns error
-`-32604` (`Method not enabled`).
-The method runs on [Forest](../../../concepts/data-storage-formats.md#forest-of-tries).
+This method runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
+It does not run in [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) mode.
 :::
 
 ### Parameters
@@ -901,9 +900,8 @@ curl -X POST http://127.0.0.1:8545/ \
 Returns the contract storage for the specified range.
 
 :::note
-On [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries), returns error
-`-32604` (`Method not enabled`).
-The method runs on [Forest](../../../concepts/data-storage-formats.md#forest-of-tries).
+This method runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
+It does not run in [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) mode.
 :::
 
 ### Parameters
