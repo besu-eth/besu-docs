@@ -377,6 +377,15 @@ curl -X POST http://127.0.0.1:8545/ \
 
 Returns full trace of all invoked opcodes of all transactions included in the block.
 
+:::note
+If the parent block's state cannot be loaded and the chain head's state is
+available, returns error `4444` (`Pruned history unavailable`).
+If the chain head's state is unavailable too, returns error `-32000`
+(`World state unavailable`).
+A trace that has started and then fails returns error `-32603` (`Internal error`).
+The genesis block returns an empty trace.
+:::
+
 <h3>Parameters</h3>
 
 - `block`: _string_ - RLP of the block.
@@ -539,6 +548,14 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `debug_traceBlockByHash`
 
 Returns full trace of all invoked opcodes of all transactions included in the block.
+
+:::note
+If the parent block's state cannot be loaded and the chain head's state is
+available, returns error `4444` (`Pruned history unavailable`).
+If the chain head's state is unavailable too, returns error `-32000`
+(`World state unavailable`).
+A trace that has started and then fails returns error `-32603` (`Internal error`).
+:::
 
 <h3>Parameters</h3>
 
@@ -706,6 +723,14 @@ curl -X POST http://127.0.0.1:8545/ \
 ## `debug_traceBlockByNumber`
 
 Returns full trace of all invoked opcodes of all transactions included in the block.
+
+:::note
+If the parent block's state cannot be loaded and the chain head's state is
+available, returns error `4444` (`Pruned history unavailable`).
+If the chain head's state is unavailable too, returns error `-32000`
+(`World state unavailable`).
+A trace that has started and then fails returns error `-32603` (`Internal error`).
+:::
 
 <h3>Parameters</h3>
 

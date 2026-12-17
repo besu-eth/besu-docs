@@ -28,6 +28,12 @@ Your node must be an [archive node](../../concepts/node-sync.md#archive-nodes), 
 the requested block must be within the number of
 [blocks retained](../options.md#bonsai-historical-block-limit) when using
 [Bonsai](../../concepts/data-storage-formats.md#bonsai-tries) (by default, 512 from the head of the chain).
+If that state cannot be loaded and the chain head's state is available,
+returns error `4444` (`Pruned history unavailable`).
+If the chain head's state is unavailable too, returns error `-32000`
+(`World state unavailable`).
+A trace that has started and then fails returns error `-32603` (`Internal error`).
+The genesis block returns an empty trace.
 :::
 
 <h3>Parameters</h3>
