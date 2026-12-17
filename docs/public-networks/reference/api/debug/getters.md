@@ -443,14 +443,6 @@ Re-executes the block against its parent state and returns the
   One string per non-empty request type, in ascending type order.
   Each string is the request type byte followed by the request data.
 
-:::note
-The result is `null` before Prague.
-A block with no requests returns `[]`.
-Returns a JSON-RPC error (`Block not found`) when the block does not exist,
-or when a Prague block's parent is missing.
-If re-execution fails, returns error `-32603` (`Internal error`).
-:::
-
 ### Example
 
 <Tabs>
