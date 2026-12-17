@@ -168,6 +168,13 @@ be within the number of [blocks retained](../options.md#bonsai-historical-block-
 default, 512 from the head of the chain).
 :::
 
+:::note
+Block overrides are not supported.
+A fourth parameter returns error `-32602`
+(`Too many arguments: expected at most 3`).
+Override block fields with [`eth_simulateV1`](eth/execute.md#eth_simulatev1).
+:::
+
 <h3>Parameters</h3>
 
 - `call`: _object_ - Transaction call object.

@@ -20,6 +20,13 @@ You can interact with contracts using [`eth_sendRawTransaction`](submit.md#eth_s
 By default, the `eth_call` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
 If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
+:::note
+Block overrides are not supported.
+A fourth parameter returns error `-32602`
+(`Too many arguments: expected at most 3`).
+Override block fields with [`eth_simulateV1`](#eth_simulatev1).
+:::
+
 ### Parameters
 
 - `call`: _object_ - Transaction call object.
@@ -300,6 +307,13 @@ Creates an [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) access list that 
 If the simulated transaction reverts, the result also includes an error message.
 If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
 
+:::note
+Block overrides are not supported.
+A fourth parameter returns error `-32602`
+(`Too many arguments: expected at most 3`).
+Override block fields with [`eth_simulateV1`](#eth_simulatev1).
+:::
+
 ### Parameters
 
 - `transaction`: _object_ - Transaction call object.
@@ -445,6 +459,13 @@ The `eth_estimateGas` call does not send a transaction. You must call [`eth_send
 
 By default, the `eth_estimateGas` error response includes the [revert reason](../../../../private-networks/how-to/send-transactions/revert-reason.md).
 If the transaction isn't valid at the specified block, the method returns a JSON-RPC error.
+
+:::note
+Block overrides are not supported.
+A fourth parameter returns error `-32602`
+(`Too many arguments: expected at most 3`).
+Override block fields with [`eth_simulateV1`](#eth_simulatev1).
+:::
 
 ### Parameters
 
@@ -722,6 +743,8 @@ block parameters without submitting them to the network.
     <Fields>
 
     - `blockOverrides`: _object_ - Block fields to override for this simulated block.
+      `eth_call`, `eth_estimateGas`, `eth_createAccessList`, `trace_call`, and
+      `debug_traceCall` do not accept block overrides.
 
       <Fields>
 

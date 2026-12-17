@@ -886,6 +886,15 @@ Each `options` entry specifies a state that will be temporarily overridden befor
 This allows you to test, analyze, and debug smart contracts more efficiently by allowing
 temporary state changes without affecting the actual blockchain state.
 
+:::note
+Block overrides are not supported.
+A fourth parameter returns error `-32602`
+(`Too many arguments: expected at most 3`).
+A `blockOverrides` field in `options` returns error `-32602`
+(`Block overrides are not supported in the trace config; use eth_simulateV1`).
+Override block fields with [`eth_simulateV1`](../eth/execute.md#eth_simulatev1).
+:::
+
 <h3>Parameters</h3>
 
 - `call`: _object_ - Transaction call object.
