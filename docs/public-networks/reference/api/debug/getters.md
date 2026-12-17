@@ -10,7 +10,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 These methods retrieve bad blocks and raw, RLP-encoded blocks, block access lists, headers,
-receipts, transactions, and execution witnesses.
+receipts, transactions, execution requests, and execution witnesses.
 
 ## `debug_getBadBlocks`
 
@@ -412,6 +412,88 @@ curl -X POST http://127.0.0.1:8545/ \
   "jsonrpc": "2.0",
   "id": 1,
   "result": "0xf8e2de9400000961ef480eb55e80d19ad83579a64c007002c0c480010203c0c0c0de94000014574a74c805590aff9499fc7a690f008282c0c480010203c0c0c0de940000884d2aa32eaa155f59a2f24efa73d9008282c0c480010203c0c0c0de940000bbddc7ce488642fb579f8b00f3a590007251c0c480010203c0c0c0f840940000f90827f1c53a10cb7a02335b175320002935e6e580e3e280a0e4e54508f0865fe3ebc1b5ac710c1fd696b2a2ce797d4111120e0378c0b1cd81c0c0c0c0e394000f3df6d732807ef1319fb7b8bb8522d0beac02c6c501c3c28001c3822000c0c0c0"
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+---
+
+## `debug_getRawExecutionRequests`
+
+Re-executes the block against its parent state and returns the
+[EIP-7685](https://eips.ethereum.org/EIPS/eip-7685) execution requests.
+
+### Parameters
+
+- `blockNumber` or `blockHash`: _string_ - Hexadecimal integer representing a block number,
+  32-byte block hash, or one of the string tags `latest`, `earliest`, `pending`, `finalized`, or
+  `safe`, as described in
+  [block parameter](../../../how-to/use-besu-api/json-rpc.md#block-parameter).
+
+  :::note
+  `pending` returns the same value as `latest`.
+  :::
+
+### Returns
+
+- Array of `0x`-prefixed hex strings in the Engine API `executionRequests` form.
+  One string per non-empty request type, in ascending type order.
+  Each string is the request type byte followed by the request data.
+
+:::note
+The result is `null` before Prague.
+A block with no requests returns `[]`.
+Returns a JSON-RPC error (`Block not found`) when the block does not exist,
+or when a Prague block's parent is missing.
+If re-execution fails, returns error `-32603` (`Internal error`).
+:::
+
+### Example
+
+<Tabs>
+
+<TabItem value="curl HTTP request" label="curl HTTP request" default>
+
+```bash
+curl -X POST http://127.0.0.1:8545/ \
+  -H "Content-Type: application/json" \
+  --data '{
+    "jsonrpc": "2.0",
+    "method": "debug_getRawExecutionRequests",
+    "params": [
+      "latest"
+    ],
+    "id": 1
+  }'
+```
+
+</TabItem>
+
+<TabItem value="wscat WS request" label="wscat WS request">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "debug_getRawExecutionRequests",
+  "params": [
+    "latest"
+  ],
+  "id": 1
+}
+```
+
+</TabItem>
+
+<TabItem value="JSON result" label="JSON result">
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+    "result": []
 }
 ```
 

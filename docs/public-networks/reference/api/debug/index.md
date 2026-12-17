@@ -51,6 +51,7 @@ Retrieve block, transaction, and execution witness information.
 - `debug_getBadBlocks`
 - `debug_getRawBlock`
 - `debug_getRawBlockAccessList`
+- `debug_getRawExecutionRequests`
 - `debug_getRawHeader`
 - `debug_getRawReceipts`
 - `debug_getRawTransaction`
