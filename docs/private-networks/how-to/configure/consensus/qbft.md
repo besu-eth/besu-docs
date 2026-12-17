@@ -164,13 +164,24 @@ You can configure the following properties in the `qbft` configuration object:
 - `epochlength` - The number of blocks after which to reset all votes.
   The default is 30000.
 - `pertxgaslimit` - Maximum gas allowed for a single transaction.
-  Omit this field to keep the
-  [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) default of
-  `16777216` (`2^24`).
-  Set `0` to disable the cap so only the block `gasLimit` applies.
-  Set a positive value to cap each transaction at that amount.
+  Omit this field or set `0` to keep the per-transaction gas caps of
+  the active fork.
+  `0` doesn't disable the caps.
+  On Osaka, the [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825)
+  cap is `16777216` (`2^24`).
+  On Amsterdam, `0` also keeps the
+  [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) execution-gas cap
+  at the fork value of `16777216`.
+  Set a positive value to set the transaction gas cap, the intrinsic gas
+  cap, and the Amsterdam execution-gas cap to that value, including
+  values above `16777216`.
+  Besu rejects a transaction with a gas limit above that value.
   A positive value must be less than or equal to the genesis
   `gasLimit`. Besu validates this at startup.
+  In Besu 26.11.3 and earlier, `0` disabled the cap.
+  If your chain includes a transaction above the fork cap and sets
+  `0`, set a positive value large enough for that transaction, or
+  nodes can't sync the chain.
   Specify a hexadecimal value with a `0x` prefix or a decimal value.
   Use this on private QBFT networks that need transactions larger
   than the EIP-7825 default, such as [free gas networks](../free-gas.md).
@@ -513,6 +524,8 @@ To update an existing network with a new `pertxgaslimit`:
     - `<FutureBlockNumber>` is the upcoming block at which to change
       `pertxgaslimit`.
     - `<NewValue>` is the updated value for `pertxgaslimit`.
+      Set `0` to return to the per-transaction gas caps of the
+      active fork from that block, as in the example.
 
     <Tabs>
     <TabItem value="Syntax" label="Syntax" default>
