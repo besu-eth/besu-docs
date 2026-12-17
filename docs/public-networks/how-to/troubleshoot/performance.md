@@ -39,7 +39,7 @@ Ensure Besu is using [jemalloc](../../get-started/install/binary-distribution.md
 
 ### Enable RocksDB high spec
 
-If you have 32 GB RAM or more, set the `--Xplugin-rocksdb-high-spec-enabled` configuration option
+If you have 24 GB RAM or more, set the `--Xplugin-rocksdb-high-spec-enabled` configuration option
 to `true`.
 Don't use this on RAM machines with 16 GB RAM or less if you're running a consensus client on the
 same hardware.
@@ -94,7 +94,7 @@ besu --Xplugin-rocksdb-max-open-files=6500
 <TabItem value="Configuration file example">
 
 ```toml
-Xplugin-rocksdb-max-open-files="6500"
+Xplugin-rocksdb-max-open-files=6500
 ```
 
 </TabItem>
