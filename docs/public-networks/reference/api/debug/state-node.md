@@ -168,8 +168,7 @@ curl -X POST http://127.0.0.1:8545/ \
 Returns the accounts for a specified block.
 
 :::note
-This method runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
-It does not run in [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) mode.
+This method only runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
 :::
 
 ### Parameters
@@ -900,8 +899,7 @@ curl -X POST http://127.0.0.1:8545/ \
 Returns the contract storage for the specified range.
 
 :::note
-This method runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
-It does not run in [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) mode.
+This method only runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
 :::
 
 ### Parameters
