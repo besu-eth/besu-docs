@@ -2266,7 +2266,6 @@ You can use this option starting from the [Osaka hard fork](https://eips.ethereu
 From Osaka, block import, `engine_newPayload`, `eth_call`, `eth_estimateGas`, and `eth_simulateV1` use the protocol limit of 6 blobs per transaction.
 Besu clamps a configured value above 6 to 6.
 If you don't set this option, the transaction pool and block building use that limit.
-Before Osaka, Besu limits each transaction to the maximum number of blobs in the block.
 
 ---
 
