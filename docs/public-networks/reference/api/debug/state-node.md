@@ -167,6 +167,10 @@ curl -X POST http://127.0.0.1:8545/ \
 
 Returns the accounts for a specified block.
 
+:::note
+This method only runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
+:::
+
 ### Parameters
 
 - `blockHashOrNumber`: _string_ - Block hash or number at which to retrieve account information.
@@ -893,6 +897,10 @@ curl -X POST http://127.0.0.1:8545/ \
 [Remix](https://remix.ethereum.org/) uses `debug_storageRangeAt` to implement debugging. Use the _Debugger_ tab in Remix instead of calling `debug_storageRangeAt` directly.
 
 Returns the contract storage for the specified range.
+
+:::note
+This method only runs in [Forest](../../../concepts/data-storage-formats.md#forest-of-tries) mode.
+:::
 
 ### Parameters
 
