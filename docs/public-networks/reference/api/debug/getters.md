@@ -426,6 +426,14 @@ curl -X POST http://127.0.0.1:8545/ \
 Re-executes the block against its parent state and returns the
 [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685) execution requests.
 
+:::note
+Re-execution uses the parent block's world state.
+On [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries),
+that state is available for recent blocks.
+The default limit is `512`.
+See [`--bonsai-historical-block-limit`](../../options.md#bonsai-historical-block-limit).
+:::
+
 ### Parameters
 
 - `blockNumber` or `blockHash`: _string_ - Hexadecimal integer representing a block number,
@@ -442,6 +450,8 @@ Re-executes the block against its parent state and returns the
 - Array of `0x`-prefixed hex strings in the Engine API `executionRequests` form.
   One string per non-empty request type, in ascending type order.
   Each string is the request type byte followed by the request data.
+  The result is `null` before Prague.
+  A Prague block with no requests, including the Prague genesis block, returns `[]`.
 
 ### Example
 
@@ -485,7 +495,9 @@ curl -X POST http://127.0.0.1:8545/ \
 {
   "jsonrpc": "2.0",
   "id": 1,
-    "result": []
+  "result": [
+    "0x000102"
+  ]
 }
 ```
 
