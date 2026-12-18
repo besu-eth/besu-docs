@@ -427,11 +427,9 @@ Re-executes the block against its parent state and returns the
 [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685) execution requests.
 
 :::note
-Re-execution uses the parent block's world state.
-On [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries),
-that state is available for recent blocks.
-The default limit is `512`.
-See [`--bonsai-historical-block-limit`](../../options.md#bonsai-historical-block-limit).
+In [Bonsai](../../../concepts/data-storage-formats.md#bonsai-tries) mode,
+the parent state is only available for recent blocks.
+The default [Bonsai historical block limit](../../options.md#bonsai-historical-block-limit) is `512`.
 :::
 
 ### Parameters
