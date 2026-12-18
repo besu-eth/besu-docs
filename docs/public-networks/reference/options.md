@@ -2260,9 +2260,12 @@ max-blobs-per-transaction=2
 
 </Tabs>
 
-Maximum number of [blobs](../concepts/transactions/types.md#blob-transactions) allowed per transaction.
-The default is 6.
+Maximum number of [blobs](../concepts/transactions/types.md#blob-transactions) allowed per transaction in the transaction pool and when building blocks.
+This option doesn't change which blocks are valid.
 You can use this option starting from the [Osaka hard fork](https://eips.ethereum.org/EIPS/eip-7607).
+From Osaka, block import, `engine_newPayload`, `eth_call`, `eth_estimateGas`, and `eth_simulateV1` use the protocol limit of 6 blobs per transaction.
+Besu clamps a configured value above 6 to 6.
+If you don't set this option, the transaction pool and block building use that limit.
 
 ---
 
