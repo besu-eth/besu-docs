@@ -267,6 +267,10 @@ Reruns the transaction with the same state as when the transaction executed.
     - `pc`: _integer_ - Current program counter.
 
     - `op`: _string_ - Current opcode.
+      A byte that the block's fork doesn't define is named `opcode 0x<byte> not defined`,
+      with the byte in lowercase hex and no leading zeros (for example, `opcode 0xc not defined`).
+      Byte `0xfe` is named `INVALID`.
+      To select undefined bytes with the `opcodes` option, use `INVALID`.
 
     - `gas`: _integer_ - Gas remaining.
 
@@ -445,6 +449,10 @@ Returns full trace of all invoked opcodes of all transactions included in the bl
       - `pc`: _integer_ - Current program counter.
 
       - `op`: _string_ - Current opcode.
+        A byte that the block's fork doesn't define is named `opcode 0x<byte> not defined`,
+        with the byte in lowercase hex and no leading zeros (for example, `opcode 0xc not defined`).
+        Byte `0xfe` is named `INVALID`.
+        To select undefined bytes with the `opcodes` option, use `INVALID`.
 
       - `gas`: _integer_ - Gas remaining.
 
@@ -612,6 +620,10 @@ Returns full trace of all invoked opcodes of all transactions included in the bl
       - `pc`: _integer_ - Current program counter.
 
       - `op`: _string_ - Current opcode.
+        A byte that the block's fork doesn't define is named `opcode 0x<byte> not defined`,
+        with the byte in lowercase hex and no leading zeros (for example, `opcode 0xc not defined`).
+        Byte `0xfe` is named `INVALID`.
+        To select undefined bytes with the `opcodes` option, use `INVALID`.
 
       - `gas`: _integer_ - Gas remaining.
 
@@ -782,6 +794,10 @@ Returns full trace of all invoked opcodes of all transactions included in the bl
       - `pc`: _integer_ - Current program counter.
 
       - `op`: _string_ - Current opcode.
+        A byte that the block's fork doesn't define is named `opcode 0x<byte> not defined`,
+        with the byte in lowercase hex and no leading zeros (for example, `opcode 0xc not defined`).
+        Byte `0xfe` is named `INVALID`.
+        To select undefined bytes with the `opcodes` option, use `INVALID`.
 
       - `gas`: _integer_ - Gas remaining.
 
@@ -1013,6 +1029,10 @@ temporary state changes without affecting the actual blockchain state.
     - `pc`: _integer_ - Current program counter.
 
     - `op`: _string_ - Current opcode.
+      A byte that the block's fork doesn't define is named `opcode 0x<byte> not defined`,
+      with the byte in lowercase hex and no leading zeros (for example, `opcode 0xc not defined`).
+      Byte `0xfe` is named `INVALID`.
+      To select undefined bytes with the `opcodes` option, use `INVALID`.
 
     - `gas`: _integer_ - Gas remaining.
 
