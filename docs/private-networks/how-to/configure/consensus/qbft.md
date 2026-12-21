@@ -182,15 +182,15 @@ You can configure the following properties in the `qbft` configuration object:
   The default is `30000`.
 
   :::caution
-  
+
   We don't recommend changing `epochlength` in a running network. Changing the `epochlength` after genesis can result in illegal blocks.
-  
+
   :::
 
 - `pertxgaslimit` - Maximum gas allowed for a single transaction.
   Omit this field or set `0` to keep the per-transaction gas caps of the active fork.
   On Osaka, the [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) cap is `16777216` (`2^24`).
-  On Amsterdam, `0` also keeps the [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) 
+  On Amsterdam, `0` also keeps the [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037)
   execution-gas cap at the fork value of `16777216`.
   This option sets the transaction gas cap, the intrinsic gas cap, and the Amsterdam execution-gas cap.
   A positive value must be less than or equal to the genesis `gasLimit`.
@@ -198,14 +198,14 @@ You can configure the following properties in the `qbft` configuration object:
   :::caution
 
   In Besu 26.11.3 and earlier, `0` disabled the cap.
-  If the chain already contains a transaction above the fork cap and `pertxgaslimit` is `0`, set a 
+  If the chain already contains a transaction above the fork cap and `pertxgaslimit` is `0`, set a
   positive value large enough for that transaction.
   On Besu 26.12.0 and later, nodes fail to sync past that transaction while `0` is set.
-  
+
   :::
-  
+
   Specify a hexadecimal value with a `0x` prefix or a decimal value.
-  Use this on private QBFT networks that need transactions larger than the EIP-7825 default, such 
+  Use this on private QBFT networks that need transactions larger than the EIP-7825 default, such
   as [free gas networks](../free-gas.md).
   You can also change this later with a [transition](#transitions).
 
@@ -220,7 +220,7 @@ You can configure the following properties in the `qbft` configuration object:
 - `validatorcontractaddress` - Address of the validator smart contract.
   Required only if using a contract validator selection.
   The address must be identical to the address in the `alloc` section.
-  This option can also be used in the [transitions](#transitions) configuration item if swapping 
+  This option can also be used in the [transitions](#transitions) configuration item if swapping
   [validator management methods](#add-and-remove-validators) in an existing network.
 
 - `startblock` - Block number at which QBFT starts.
