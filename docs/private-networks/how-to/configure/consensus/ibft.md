@@ -66,59 +66,73 @@ To use IBFT 2.0, Besu requires an IBFT 2.0 [genesis file](../../../../public-net
 You can configure the following properties in the `ibft2` configuration object:
 
 - `blockperiodseconds` - The minimum block time, in seconds.
-  The default is 1.
+  The default is `1`.
+
+  <details>
+  <summary>Invalid block header error</summary>
+  <div>
+
+  When adding a new node, if a `TimeStampMoreRecentThanParent | Invalid block header` error occurs, the genesis file of the new node specifies a higher `blockperiodseconds` than the imported chain. The imported chain makes new blocks faster than the genesis file allows and Besu rejects them with this error. This error most often occurs when importing chains from older versions of Besu.
+
+  Decrease the `blockperiodseconds` in the new IBFT 2.0 genesis file to a lower value that satisfies the block header validation.
+
+  If the error reads `| TimestampMoreRecentThanParent | Invalid block header: timestamp 1619660141 is only 3 seconds newer than parent timestamp 1619660138. Minimum 4 seconds`, decrease the `blockperiodseconds` from 4 seconds to 3 seconds to match the imported chain.
+
+  After you update the new genesis file, if the imported chain has a `blockperiodseconds` value set lower than you prefer, you can adjust it by [configuring the block time on an existing IBFT 2.0 network](#configure-block-time-on-an-existing-network).
+
+  </div>
+  </details>
+
 - `emptyblockperiodseconds` - The minimum time between empty blocks, in seconds.
   Use this to reduce empty block production while still producing blocks more quickly when transactions are pending.
-  The default is 0, which disables the empty block delay.
+  The default is `0`, which disables the empty block delay.
+
 - `epochlength` - The number of blocks after which to reset all votes.
-  The default is 30000.
+  The default is `30000`.
+
+  :::caution
+
+  We don't recommend changing `epochlength` in a running network. Changing the `epochlength` after genesis can result in illegal blocks.
+
+  :::
+
 - `pertxgaslimit` - Maximum gas allowed for a single transaction.
-  Omit this field to keep the
-  [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) default of
-  `16777216` (`2^24`).
-  Set `0` to disable the cap so only the block `gasLimit` applies.
-  Set a positive value to cap each transaction at that amount.
-  A positive value must be less than or equal to the genesis
-  `gasLimit`. Besu validates this at startup.
+  Omit this field or set `0` to keep the per-transaction gas caps of the active fork.
+  On Osaka, the [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) cap is `16777216` (`2^24`).
+  On Amsterdam, `0` also keeps the [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) execution-gas cap at the fork value of `16777216`.
+  This option sets the transaction gas cap, the intrinsic gas cap, and the Amsterdam execution-gas cap.
+  A positive value must be less than or equal to the genesis `gasLimit`.
+
+  :::caution
+
+  In Besu 26.11.3 and earlier, `0` disabled the cap.
+  If the chain already contains a transaction above the fork cap and `pertxgaslimit` is `0`, set a positive value large enough for that transaction.
+  On Besu 26.12.0 and later, nodes fail to sync past that transaction while `0` is set.
+
+  :::
+
   Specify a hexadecimal value with a `0x` prefix or a decimal value.
-  Use this on private IBFT 2.0 networks that need transactions larger
-  than the EIP-7825 default, such as [free gas networks](../free-gas.md).
+  Use this on private IBFT 2.0 networks that need transactions larger than the EIP-7825 default, such as [free gas networks](../free-gas.md).
   You can also change this later with a [transition](#transitions).
+
 - `requesttimeoutseconds` - The timeout for each consensus round before a round change, in seconds.
-  The default is 1.
+  The default is `1`.
+
 - `blockreward` - Reward amount in Wei to reward the beneficiary.
+  The default is `0`.
   Specify a hexadecimal value with a `0x` prefix or a decimal string value.
   If set, all nodes on the network must use the identical value.
-  The default is 0.
+
 - `miningbeneficiary` - Beneficiary of the `blockreward`.
   If omitted, the validator that proposes the block receives the reward.
   If set, all nodes on the network must use the same beneficiary.
 
-:::caution
-
-We don't recommend changing `epochlength` in a running network. Changing the `epochlength` after genesis can result in illegal blocks.
-
-:::
-
-<details>
-<summary>Invalid block header error</summary>
-<div>
-
-When adding a new node, if a `TimeStampMoreRecentThanParent | Invalid block header` error occurs, the genesis file of the new node specifies a higher `blockperiodseconds` than the imported chain. The imported chain makes new blocks faster than the genesis file allows and Besu rejects them with this error. This error most often occurs when importing chains from older versions of Besu.
-
-Decrease the `blockperiodseconds` in the new IBFT 2.0 genesis file to a lower value that satisfies the block header validation.
-
-If the error reads `| TimestampMoreRecentThanParent | Invalid block header: timestamp 1619660141 is only 3 seconds newer than parent timestamp 1619660138. Minimum 4 seconds`, decrease the `blockperiodseconds` from 4 seconds to 3 seconds to match the imported chain.
-
-After you update the new genesis file, if the imported chain has a `blockperiodseconds` value set lower than you prefer, you can adjust it by [configuring the block time on an existing IBFT 2.0 network](#configure-block-time-on-an-existing-network).
-
-</div>
-</details>
-
 The properties with specific values in the IBFT 2.0 genesis files are:
 
 - `nonce` - `0x0`
+
 - `difficulty` - `0x1`
+
 - `mixHash` - `0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365` for Istanbul block identification
 
 To start a node on an IBFT 2.0 private network, use the [`--genesis-file`](../../../../public-networks/reference/options.md#genesis-file) option to specify the custom genesis file.
@@ -373,6 +387,8 @@ To update an existing network with a new `pertxgaslimit`:
    - `<FutureBlockNumber>` is the upcoming block at which to change
      `pertxgaslimit`.
    - `<NewValue>` is the updated value for `pertxgaslimit`.
+     Set `0` to return to the per-transaction gas caps of the
+     active fork from that block, as in the example.
 
     <Tabs>
     <TabItem value="Syntax" label="Syntax" default>

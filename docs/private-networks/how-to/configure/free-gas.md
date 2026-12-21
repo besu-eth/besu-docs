@@ -52,14 +52,10 @@ If you are more concerned about blocks arriving on time and don't have expensive
 
 ### 2. Override the per-transaction gas cap if needed
 
-[EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) caps each
-transaction at `16777216` (`2^24`) gas, even if the block `gasLimit`
-is larger.
-On QBFT or IBFT 2.0 networks that need larger deployment or
-migration transactions, set `pertxgaslimit` in the consensus object.
-
-Set `0` to disable the cap. Set a positive value to use a custom cap.
-A positive value must be less than or equal to the genesis `gasLimit`.
+[EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) caps each transaction at `16777216` (`2^24`) gas, even
+if the block `gasLimit` is larger.
+On QBFT or IBFT 2.0 networks that need larger deployment or migration transactions, set `pertxgaslimit` in
+the consensus object.
 
 See [`pertxgaslimit` for QBFT](consensus/qbft.md#genesis-file) or
 [`pertxgaslimit` for IBFT 2.0](consensus/ibft.md#genesis-file).
