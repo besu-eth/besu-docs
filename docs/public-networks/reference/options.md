@@ -2335,7 +2335,10 @@ metrics-category=["BLOCKCHAIN","PEERS","PROCESS"]
 
 A comma-separated list of categories for which to track metrics. The defaults are `BAL`, `BFT`, `BLOCKCHAIN`, `BLOCK_PROCESSING`, `BONSAI_CACHE`, `ETHEREUM`, `EXECUTORS`, `JVM`, `NETWORK`, `PEERS`, `PERMISSIONING`, `PROCESS`, `PRUNER`, `RPC`, `SYNCHRONIZER`, and `TRANSACTION_POOL`.
 
-Other categories are `KVSTORE_ROCKSDB`, `KVSTORE_PRIVATE_ROCKSDB`, `KVSTORE_ROCKSDB_STATS`, and `KVSTORE_PRIVATE_ROCKSDB_STATS`.
+Other categories are `KVSTORE_ROCKSDB` and `KVSTORE_ROCKSDB_STATS`.
+
+Besu 26.12.0 removed the `KVSTORE_PRIVATE_ROCKSDB` and `KVSTORE_PRIVATE_ROCKSDB_STATS` categories.
+Besu 26.12.0 and later versions fail at startup if `--metrics-category` includes either one.
 
 ---
 
