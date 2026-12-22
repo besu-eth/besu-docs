@@ -10,6 +10,8 @@ import TabItem from '@theme/TabItem';
 # Configure IBFT 2.0 consensus
 
 Besu implements the IBFT 2.0 proof of authority (PoA) [consensus protocol](index.md). IBFT 2.0 is supported for existing private networks, but [QBFT](qbft.md) is the recommended enterprise-grade consensus protocol for private networks.
+You can [migrate an existing IBFT 2.0 network to QBFT](migrate-from-ibft-to-qbft.md) without
+stopping the network.
 
 In IBFT 2.0 networks, approved accounts, known as validators, validate transactions and blocks. Validators take turns to create the next block. Before inserting the block onto the chain, a super-majority (greater than or equal to 2/3) of validators must first sign the block.
 
