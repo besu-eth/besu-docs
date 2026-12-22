@@ -739,9 +739,10 @@ block parameters without submitting them to the network.
 
       - `time`: _quantity_ - Unix epoch timestamp, in seconds, of this simulated block.
         It must be greater than the timestamp of the block before it in the simulation.
-        When omitted, time advances from the previous block’s timestamp by the configured block period on QBFT, IBFT 2.0, and Clique networks. 
-        This also applies to empty blocks generated to fill block-number gaps. Other networks use a 12-second interval.
-
+        When omitted, Besu advances `time` from the previous block's timestamp by the configured
+        block period on QBFT and IBFT 2.0 networks.
+        This also applies to empty blocks generated to fill block-number gaps.
+        Other networks use a 12-second interval.
 
       - `withdrawals`: _array_ - Array of withdrawals made by validators. This array can have a maximum length of 16.
 
