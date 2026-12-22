@@ -175,7 +175,7 @@ and neither do votes still pending on a node.
 To continue a vote, propose it again after the migration block using
 [`qbft_proposeValidatorVote`](../../../reference/api/qbft.md#qbft_proposevalidatorvote).
 
-:::caution
+:::warning
 A node started before the migration block doesn't apply validator votes proposed on it after the
 migration block.
 The vote is accepted and listed by [`qbft_getPendingVotes`](../../../reference/api/qbft.md#qbft_getpendingvotes),
@@ -194,6 +194,10 @@ a later block.
 Before the network reaches the migration block, you can cancel the migration by restarting every node
 with the original genesis file.
 
-After the network passes the migration block, you can't roll back the migration.
+:::danger You cannot roll back after the migration block
+
+After the network passes the migration block, you cannot roll back the migration.
 Blocks from the migration block onwards are QBFT blocks, and only nodes using the migration genesis
 file can validate them.
+
+:::
