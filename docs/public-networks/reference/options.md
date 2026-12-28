@@ -4442,7 +4442,7 @@ rpc-http-max-request-content-length=2097152
 
 The maximum request content length.
 Besu only accepts JSON-RPC API requests with a body size less than or equal to this value.
-The default is 5242880 (5 MB).
+The default is 10485760 (10 MB).
 
 ---
 
