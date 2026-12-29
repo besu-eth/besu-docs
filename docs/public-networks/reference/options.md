@@ -4476,7 +4476,10 @@ rpc-http-max-batch-size=1200
 
 </Tabs>
 
-The maximum number of allowed requests in a [RPC batch request](../how-to/use-besu-api/json-rpc.md#http). The default limit is `1024`, and `-1` specifies no limit.
+The maximum number of allowed requests in an [RPC batch request](../how-to/use-besu-api/json-rpc.md#http).
+The limit applies to batch requests over HTTP, WebSocket, and IPC.
+Besu rejects a larger batch with error `-32005` (`Number of requests exceeds max batch size`).
+The default limit is `1024`, and `-1` specifies no limit.
 
 ---
 
