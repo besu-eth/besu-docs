@@ -6693,10 +6693,10 @@ tx-pool-layer-max-capacity="20000000"
 </Tabs>
 
 Maximum amount of memory (in bytes) that any layer within the [layered transaction pool](../concepts/transactions/pool.md#layered-transaction-pool) can occupy.
-The default is `12500000`, or 12.5 MB.
+The default is `75000000`, or 75 MB.
 
 The transaction pool includes two memory-limited layers, resulting in an expected memory consumption
-that is twice the value specified by this option, or 25 MB by default.
+that is twice the value specified by this option, or 150 MB by default.
 Increase this value if you have spare RAM and the eviction rate is high for your network.
 
 ---
@@ -6823,7 +6823,7 @@ tx-pool-max-prioritized="1500"
 
 The maximum number of transactions that are prioritized in the
 [layered transaction pool](../concepts/transactions/pool.md#layered-transaction-pool).
-The default is `2000`.
+The default is `10000`.
 
 For private networks, we recommend setting this value to the maximum number of transactions that fit
 in a block in your network.
@@ -6863,9 +6863,9 @@ tx-pool-max-prioritized-by-type=["BLOB=6","FRONTIER=200"]
 The maximum number of transactions of a specific [transaction type](../concepts/transactions/types.md) that are prioritized in the [layered transaction pool](../concepts/transactions/pool.md#layered-transaction-pool).
 
 This option is mostly useful for tuning the amount of prioritized [blob transactions](../concepts/transactions/types.md#blob-transactions) in the transaction pool.
-Keeping the prioritized layer sorted is costly, and only a few blob transactions can fit in a block (currently a maximum of six).
+Keeping the prioritized layer sorted is costly, and only a few blob transactions can fit in a block (currently a maximum of 21).
 Tuning the maximum number of prioritized transactions by type can help maintain the efficiency and performance of the transaction pool.
-The default is `BLOB=6`.
+The default is `BLOB=21`.
 
 ---
 
