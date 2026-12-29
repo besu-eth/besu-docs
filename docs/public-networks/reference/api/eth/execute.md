@@ -729,6 +729,14 @@ block parameters without submitting them to the network.
 
       - `blobBaseFee`: _quantity_ - Base fee per unit of blob gas.
 
+      - `difficulty`: _quantity_ - Difficulty of the block, as a `0x`-prefixed hexadecimal string.
+        Besu reads a string without the `0x` prefix as hexadecimal, not decimal,
+        so `"10"` sets a difficulty of 16.
+        A JSON number returns error `-32602` (`Invalid params`).
+        For a block after the [merge](https://ethereum.org/roadmap/merge/), any `difficulty` override
+        returns error `-32602`
+        (`block <number>: difficulty override is not allowed after the merge`).
+
       - `feeRecipient`: _data, 20 bytes_ - Address of the fee recipient for the block proposal.
 
       - `gasLimit`: _quantity_ - Maximum gas allowed in this block.
