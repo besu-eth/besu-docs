@@ -255,40 +255,6 @@ Outputs the node address to standard output or to the file specified by `--to=<a
 
 ---
 
-## `retesteth`
-
-<Tabs>
-
-<TabItem value="Syntax" label="Syntax" default>
-
-```bash
-besu retesteth [--data-path=<PATH>] [--rpc-http-host=<HOST>] [--rpc-http-port=<PORT>] [-l=<LOG VERBOSITY LEVEL>] [--host-allowlist=<hostname>[,<hostname>…]… or * or all]
-```
-
-</TabItem>
-
-<TabItem value="Example" label="Example">
-
-```bash
-besu retesteth --data-path=/home/me/me_node --rpc-http-port=8590 --host-allowlist=*
-```
-
-</TabItem>
-
-</Tabs>
-
-Runs a Retesteth-compatible server. [Retesteth](https://github.com/ethereum/retesteth/wiki) is a developer tool that can generate and run consensus tests against any Ethereum client running such a server.
-
-The command accepts the following command line options:
-
-- [`--data-path`](options.md#data-path)
-- [`--host-allowlist`](options.md#host-allowlist)
-- [`--rpc-http-host`](options.md#rpc-http-host)
-- [`--rpc-http-port`](options.md#rpc-http-port)
-- [`--logging`](options.md#logging)
-
----
-
 ## `storage`
 
 Provides storage related actions.
